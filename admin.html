@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Studio | The Barber's Bro Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-gray-100 font-sans min-h-screen">
+
+  <!-- PIN Lock Screen -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-neutral-900 border border-amber-500/30 rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl">
+      <div class="w-14 h-14 rounded-full bg-amber-500/15 border border-amber-400 text-amber-400 flex items-center justify-center mx-auto font-bold text-xl">BB</div>
+      <h1 class="text-xl font-bold mt-4 text-amber-400">Owner Studio Login</h1>
+      <p class="text-xs text-gray-400 mt-1">Enter your secret PIN to manage The Barber's Bro website</p>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN (Default: 90036)" class="mt-6 w-full bg-black border border-white/15 rounded-xl px-4 py-3 text-center text-lg tracking-widest focus:border-amber-400 focus:outline-none" />
+      <button onclick="checkPin()" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-black font-bold py-3 rounded-xl transition">
+        Unlock Studio
+      </button>
+      <p id="pin-error" class="text-red-400 text-xs mt-3 hidden">Wrong PIN. Try again.</p>
+    </div>
+  </div>
+
+  <!-- Main Admin Dashboard -->
+  <div id="admin-panel" class="hidden max-w-5xl mx-auto p-4 sm:p-8 space-y-8 pb-24">
+    <!-- Top Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-neutral-900 border border-amber-500/30 p-5 rounded-2xl sticky top-3 z-40 shadow-xl">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-amber-400">The Barber's Bro — Owner Control Panel</h1>
+        <p class="text-xs text-gray-400">Edit address, prices, photos & videos easily from mobile or PC</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="publishToGitHub()" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+          🚀 1-Click Publish Live
+        </button>
+        <button onclick="downloadJson()" class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+          ⬇️ Download site-data.json
+        </button>
+      </div>
+    </div>
+
+    <!-- One-Time Cloud & GitHub Setup -->
+    <details class="bg-neutral-900 border border-white/10 rounded-2xl p-5">
+      <summary class="cursor-pointer font-semibold text-amber-400 text-sm">
+        ⚙️ Setup Phone Gallery Upload (Cloudinary) & 1-Click Live Publish (GitHub) — Tap Here
+      </summary>
+      <div class="grid sm:grid-cols-2 gap-4 mt-4 text-xs">
+        <div class="space-y-2 bg-black/50 p-4 rounded-xl border border-white/10">
+          <p class="font-bold text-white">1. Phone Gallery Photo/Video Upload (Free Cloudinary)</p>
+          <input id="cfg-cloud-name" type="text" placeholder="Cloudinary Cloud Name (e.g. dxyz123)" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input id="cfg-upload-preset" type="text" placeholder="Unsigned Upload Preset (e.g. salon_preset)" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+        </div>
+        <div class="space-y-2 bg-black/50 p-4 rounded-xl border border-white/10">
+          <p class="font-bold text-white">2. Auto-Publish to Website (GitHub Token)</p>
+          <input id="cfg-gh-repo" type="text" placeholder="username/the-barbers-bro" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input id="cfg-gh-token" type="password" placeholder="GitHub Personal Access Token (ghp_...)" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+        </div>
+        <div class="sm:col-span-2 flex items-center justify-between">
+          <input id="cfg-new-pin" type="text" placeholder="Change Owner PIN (Current: 90036)" class="bg-neutral-900 border border-white/15 rounded-lg px-3 py-2 w-60" />
+          <button onclick="saveSettings()" class="bg-amber-500 text-black font-bold px-5 py-2 rounded-lg">Save Settings</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- 1. Business Details & Address -->
+    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-bold text-amber-400">1. Salon Address, Phone & Offer Banner</h2>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div>
+          <label class="text-xs text-gray-400">Salon Name</label>
+          <input id="f-salonName" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Area Badge (Hero & VIP Pass)</label>
+          <input id="f-cityBadge" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-xs text-gray-400">Full Salon Address</label>
+          <input id="f-address" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Display Phone Number</label>
+          <input id="f-phone" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">WhatsApp Number (with 91, no +)</label>
+          <input id="f-whatsappNumber" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Opening Hours</label>
+          <input id="f-hours" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Google Maps Link</label>
+          <input id="f-mapLink" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-xs text-gray-400">Top Offer Banner Text</label>
+          <input id="f-offerBanner" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Main Hero & Before/After Photos -->
+    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-bold text-amber-400">2. Main Hero Photo & Before/After Slider Photos</h2>
+      <div class="grid sm:grid-cols-3 gap-4 text-xs">
+        <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
+          <p class="font-semibold text-white">Hero Main Photo</p>
+          <img id="prev-heroImage" class="w-full h-36 object-cover rounded-lg bg-neutral-800" />
+          <input id="f-heroImage" type="text" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">
+            ➕ Upload from Phone Gallery
+            <input type="file" accept="image/*" class="hidden" onchange="uploadMedia(this, 'f-heroImage', 'prev-heroImage', 'image')" />
+          </label>
+        </div>
+
+        <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
+          <p class="font-semibold text-white">Before Makeover Photo</p>
+          <img id="prev-beforeImage" class="w-full h-36 object-cover rounded-lg bg-neutral-800" />
+          <input id="f-beforeImage" type="text" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">
+            ➕ Upload from Phone Gallery
+            <input type="file" accept="image/*" class="hidden" onchange="uploadMedia(this, 'f-beforeImage', 'prev-beforeImage', 'image')" />
+          </label>
+        </div>
+
+        <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
+          <p class="font-semibold text-white">After Makeover Photo</p>
+          <img id="prev-afterImage" class="w-full h-36 object-cover rounded-lg bg-neutral-800" />
+          <input id="f-afterImage" type="text" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">
+            ➕ Upload from Phone Gallery
+            <input type="file" accept="image/*" class="hidden" onchange="uploadMedia(this, 'f-afterImage', 'prev-afterImage', 'image')" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Lookbook Photos (Add / Remove) -->
+    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-amber-400">3. Salon Lookbook Photos (Add or Remove)</h2>
+        <label class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
+          ➕ Add New Photo from Gallery
+          <input type="file" accept="image/*" class="hidden" onchange="addGalleryPhoto(this)" />
+        </label>
+      </div>
+      <div id="admin-photos-list" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 4. Transformation Videos (Add / Remove) -->
+    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-amber-400">4. Transformation Reels / Videos (Add or Remove)</h2>
+        <label class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
+          ➕ Add New Video from Gallery
+          <input type="file" accept="video/*" class="hidden" onchange="addGalleryVideo(this)" />
+        </label>
+      </div>
+      <div id="admin-videos-list" class="grid sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 5. Services & Rate Card (Add / Edit / Remove) -->
+    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-amber-400">5. Services & Prices (Add, Edit or Remove)</h2>
+        <button onclick="addService()" class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs">
+          ➕ Add New Service
+        </button>
+      </div>
+      <div id="admin-services-list" class="space-y-3"></div>
+    </section>
+  </div>
+
+  <script>
+    let DATA = {
+      salonName: "THE BARBER'S BRO",
+      offerBanner: "✨ Festive & Bridal Season Offer: Flat 25% OFF on Bridal Makeup & Hair Straightening Packages in Muzaffarpur!",
+      cityBadge: "Mithanpura / Club Road, Muzaffarpur",
+      address: "Club Road, Near Mithanpura Chowk, Muzaffarpur, Bihar 842002",
+      hours: "Open Daily: 10:00 AM – 9:00 PM",
+      phone: "+91 98350 00000",
+      whatsappNumber: "919835000000",
+      mapLink: "https://maps.google.com/?q=Mithanpura+Muzaffarpur",
+      heroImage: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
+      beforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
+      afterImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+      services: [
+        { name: "Permanent Hair Straightening", category: "Hair", price: "₹2,999", desc: "L'Oréal Xtenso silk-smooth finish with free hair spa." },
+        { name: "Brazilian Keratin Therapy", category: "Hair", price: "₹3,499", desc: "Frizz-free glossy shine lasting up to 5 months." },
+        { name: "O3+ Bridal Glow Facial", category: "Skin", price: "₹1,499", desc: "Instant radiance & deep tan removal facial." }
+      ],
+      bridalPackages: [
+        {
+          title: "Engagement & Party HD", price: "₹7,999", tag: "Popular",
+          image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+          features: ["HD Waterproof Makeup", "Hairstyling & Draping", "Premium Lashes & Nails"]
+        },
+        {
+          title: "Royal HD Bridal Studio", price: "₹14,999", tag: "Best Seller",
+          image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+          features: ["MAC / Huda Pro HD Bridal Makeup", "Luxury Hair Bun & Dupatta Setting", "Complimentary Pre-Bridal Facial"]
+        },
+        {
+          title: "Signature Airbrush Bride", price: "₹21,999", tag: "Luxury",
+          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          features: ["Silicon Airbrush Flawless Finish", "Complete Pre-Bridal Body Polishing", "Private Bridal Lounge Access"]
+        }
+      ],
+      photos: [
+        "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"
+      ],
+      videos: [
+        { title: "Bridal Makeover Transformation", url: "https://assets.mixkit.co/videos/preview/mixkit-woman-getting-her-makeup-done-39875-large.mp4" }
+      ]
+    };
+
+    function checkPin() {
+      const savedPin = localStorage.getItem('tbb_owner_pin') || '90036';
+      const entered = document.getElementById('pin-input').value.trim();
+      if (entered === savedPin) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        loadSettings();
+        loadCurrentData();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function loadSettings() {
+      document.getElementById('cfg-cloud-name').value = localStorage.getItem('tbb_cloud_name') || '';
+      document.getElementById('cfg-upload-preset').value = localStorage.getItem('tbb_upload_preset') || '';
+      document.getElementById('cfg-gh-repo').value = localStorage.getItem('tbb_gh_repo') || '';
+      document.getElementById('cfg-gh-token').value = localStorage.getItem('tbb_gh_token') || '';
+    }
+
+    function saveSettings() {
+      localStorage.setItem('tbb_cloud_name', document.getElementById('cfg-cloud-name').value.trim());
+      localStorage.setItem('tbb_upload_preset', document.getElementById('cfg-upload-preset').value.trim());
+      localStorage.setItem('tbb_gh_repo', document.getElementById('cfg-gh-repo').value.trim());
+      localStorage.setItem('tbb_gh_token', document.getElementById('cfg-gh-token').value.trim());
+      const newPin = document.getElementById('cfg-new-pin').value.trim();
+      if (newPin) localStorage.setItem('tbb_owner_pin', newPin);
+      alert('✅ Settings Saved Successfully!');
+    }
+
+    async function loadCurrentData() {
+      try {
+        const res = await fetch('./site-data.json?t=' + Date.now());
+        if (res.ok) DATA = { ...DATA, ...(await res.json()) };
+      } catch (e) {}
+      populateForm();
+    }
+
+    function populateForm() {
+      ['salonName', 'cityBadge', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'offerBanner', 'heroImage', 'beforeImage', 'afterImage'].forEach(k => {
+        const el = document.getElementById('f-' + k);
+        if (el) el.value = DATA[k] || '';
+      });
+      document.getElementById('prev-heroImage').src = DATA.heroImage;
+      document.getElementById('prev-beforeImage').src = DATA.beforeImage;
+      document.getElementById('prev-afterImage').src = DATA.afterImage;
+      renderAdminPhotos();
+      renderAdminVideos();
+      renderAdminServices();
+    }
+
+    function renderAdminPhotos() {
+      const box = document.getElementById('admin-photos-list');
+      box.innerHTML = (DATA.photos || []).map((url, idx) => `
+        <div class="bg-black/60 p-3 rounded-xl border border-white/10 space-y-2">
+          <img src="${url}" class="w-full h-32 object-cover rounded-lg" />
+          <button onclick="removePhoto(${idx})" class="w-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded-lg">
+            🗑️ Remove Photo
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removePhoto(idx) {
+      DATA.photos.splice(idx, 1);
+      renderAdminPhotos();
+    }
+
+    function renderAdminVideos() {
+      const box = document.getElementById('admin-videos-list');
+      box.innerHTML = (DATA.videos || []).map((v, idx) => `
+        <div class="bg-black/60 p-3 rounded-xl border border-white/10 space-y-2">
+          <video src="${v.url}" class="w-full h-44 object-cover rounded-lg bg-black" controls muted></video>
+          <input type="text" value="${v.title || ''}" onchange="DATA.videos[${idx}].title = this.value" placeholder="Video Title" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs" />
+          <button onclick="removeVideo(${idx})" class="w-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded-lg">
+            🗑️ Remove Video
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeVideo(idx) {
+      DATA.videos.splice(idx, 1);
+      renderAdminVideos();
+    }
+
+    function renderAdminServices() {
+      const box = document.getElementById('admin-services-list');
+      box.innerHTML = (DATA.services || []).map((s, idx) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-3 rounded-xl border border-white/10 items-center text-xs">
+          <input type="text" value="${s.name}" onchange="DATA.services[${idx}].name = this.value" placeholder="Service Name" class="sm:col-span-4 bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <select onchange="DATA.services[${idx}].category = this.value" class="sm:col-span-2 bg-neutral-900 border border-white/15 rounded-lg px-2 py-2">
+            ${['Hair', 'Skin', 'Grooming', 'Nails'].map(c => `<option ${s.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <input type="text" value="${s.price}" onchange="DATA.services[${idx}].price = this.value" placeholder="₹999" class="sm:col-span-2 bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${s.desc || ''}" onchange="DATA.services[${idx}].desc = this.value" placeholder="Short description" class="sm:col-span-3 bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <button onclick="DATA.services.splice(${idx}, 1); renderAdminServices();" class="sm:col-span-1 bg-red-600/80 hover:bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    function addService() {
+      DATA.services.unshift({ name: "New Salon Service", category: "Hair", price: "₹999", desc: "Luxury treatment" });
+      renderAdminServices();
+    }
+
+    async function cloudinaryUpload(file, resourceType) {
+      const cloud = localStorage.getItem('tbb_cloud_name');
+      const preset = localStorage.getItem('tbb_upload_preset');
+      if (!cloud || !preset) {
+        alert('⚠️ Pehle upar "Setup Phone Gallery Upload" mein apna Cloudinary Cloud Name aur Unsigned Preset save karein!');
+        return null;
+      }
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('upload_preset', preset);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/${resourceType}/upload`, { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!json.secure_url) throw new Error('Upload failed');
+      return json.secure_url;
+    }
+
+    async function uploadMedia(input, targetInputId, previewId, type) {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        const url = await cloudinaryUpload(file, type);
+        if (url) {
+          document.getElementById(targetInputId).value = url;
+          document.getElementById(previewId).src = url;
+          alert('✅ Uploaded! Ab upar "Publish Live" dabakar website par save karein.');
+        }
+      } catch (e) {
+        alert('❌ Upload error: ' + e.message);
+      }
+    }
+
+    async function addGalleryPhoto(input) {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        const url = await cloudinaryUpload(file, 'image');
+        if (url) {
+          DATA.photos.unshift(url);
+          renderAdminPhotos();
+          alert('✅ Photo Added!');
+        }
+      } catch (e) {
+        alert('❌ Upload error: ' + e.message);
+      }
+    }
+
+    async function addGalleryVideo(input) {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        const url = await cloudinaryUpload(file, 'video');
+        if (url) {
+          DATA.videos.unshift({ title: "New Salon Reel", url });
+          renderAdminVideos();
+          alert('✅ Video Added!');
+        }
+      } catch (e) {
+        alert('❌ Upload error: ' + e.message);
+      }
+    }
+
+    function collectData() {
+      ['salonName', 'cityBadge', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'offerBanner', 'heroImage', 'beforeImage', 'afterImage'].forEach(k => {
+        DATA[k] = document.getElementById('f-' + k).value.trim();
+      });
+      return DATA;
+    }
+
+    function downloadJson() {
+      const jsonStr = JSON.stringify(collectData(), null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'site-data.json';
+      a.click();
+    }
+
+    async function publishToGitHub() {
+      const repo = localStorage.getItem('tbb_gh_repo');
+      const token = localStorage.getItem('tbb_gh_token');
+      if (!repo || !token) {
+        alert('⚠️ 1-Click Publish ke liye upar Settings mein GitHub Repo aur Token save karein — ya "Download site-data.json" dabakar GitHub par upload karein.');
+        return;
+      }
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(collectData(), null, 2))));
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/site-data.json`;
+      try {
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Update salon content via Owner Studio', content, sha })
+        });
+        if (putRes.ok) {
+          alert('🚀 Published Live! 30 second mein aapki main website par saare changes dikhne lagenge.');
+        } else {
+          alert('❌ GitHub Publish failed. Repo name aur token check karein.');
+        }
+      } catch (e) {
+        alert('❌ Error: ' + e.message);
+      }
+    }
+  </script>
+</body>
+</html>
