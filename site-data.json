@@ -1,0 +1,168 @@
+{
+  "salonName": "THE BARBER'S BRO",
+  "tagline": "Classic Unisex Salon & Bridal Atelier",
+  "offerBanner": "✨ Royal Bridal & Makeover Season: Flat 25% OFF on Bridal Packages, Keratin & Hydra Facials in Muzaffarpur!",
+  "announcement": {
+    "enabled": true,
+    "showPopup": true,
+    "badge": "Special Announcement",
+    "validity": "Limited Period Privilege",
+    "title": "Festive & Wedding Season Mega Makeover Offer",
+    "description": "Book any Bridal Package, Keratin Hair Treatment, or Korean Glass-Skin Facial this week and enjoy Flat 25% OFF + Complimentary Hair Spa!",
+    "buttonText": "Claim Offer Now →"
+  },
+  "cityBadge": "Club Road, Mithanpura, Muzaffarpur",
+  "heroTitle": "Timeless Elegance, Master Craftsmanship",
+  "heroSubtitle": "Slide across any photo on our website to witness real Before & After Bridal Makeovers, Keratin transformations, and Korean Glass-Skin results.",
+  "aboutText": "Muzaffarpur's classic luxury unisex salon & royal bridal studio — blending international hair & skin science with timeless hospitality.",
+  "address": "Club Road, Near Mithanpura Chowk, Muzaffarpur, Bihar 842002",
+  "hours": "Open Daily: 10:00 AM – 9:00 PM",
+  "phone": "+91 9241690036",
+  "whatsappNumber": "919835000000",
+  "mapLink": "https://maps.google.com/?q=Mithanpura+Muzaffarpur",
+  "bookingWebhookUrl": "",
+  "heroBeforeImage": "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
+  "heroAfterImage": "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
+  "makeovers": [
+    {
+      "title": "Brazilian Keratin & Silk Straightening",
+      "tag": "Hair Studio",
+      "before": "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
+      "after": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
+      "desc": "Frizzy, dry hair transformed into mirror-smooth, glossy strands."
+    },
+    {
+      "title": "Royal HD Bridal Makeover",
+      "tag": "Bridal Studio",
+      "before": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=80",
+      "after": "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
+      "desc": "Waterproof MAC & Huda Beauty bridal finish with royal hairstyling."
+    }
+  ],
+  "concerns": [
+    {
+      "problem": "Frizzy, Dry & Damaged Hair",
+      "solution": "Brazilian Keratin + Olaplex Bond Repair",
+      "oldPrice": "₹4,999",
+      "price": "₹3,499",
+      "offerBadge": "FREE HAIR SPA",
+      "desc": "Tames humidity frizz and restores mirror-like shine."
+    },
+    {
+      "problem": "Sun Tan, Dullness & Uneven Skin",
+      "solution": "O3+ Bridal Glow / Korean Hydra Facial",
+      "oldPrice": "₹2,200",
+      "price": "₹1,499",
+      "offerBadge": "30% OFF",
+      "desc": "Deep pore cleansing + Vitamin-C brightening."
+    }
+  ],
+  "services": [
+    {
+      "name": "Permanent Hair Straightening",
+      "category": "Hair",
+      "oldPrice": "₹4,500",
+      "price": "₹2,999",
+      "offerBadge": "FLAT 33% OFF",
+      "desc": "L'Oréal Xtenso silk-smooth finish with free hair spa."
+    },
+    {
+      "name": "Brazilian Keratin Therapy",
+      "category": "Hair",
+      "oldPrice": "₹4,999",
+      "price": "₹3,499",
+      "offerBadge": "FREE SPA",
+      "desc": "Frizz-free glossy shine lasting up to 5 months."
+    },
+    {
+      "name": "O3+ Bridal Glow Facial",
+      "category": "Skin",
+      "oldPrice": "₹2,100",
+      "price": "₹1,499",
+      "offerBadge": "BESTSELLER",
+      "desc": "Instant radiance & deep tan removal facial."
+    }
+  ],
+  "bridalPackages": [
+    {
+      "title": "Engagement & Reception HD",
+      "oldPrice": "₹10,500",
+      "price": "₹7,999",
+      "tag": "Popular",
+      "offerBadge": "SAVE ₹2,500",
+      "before": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80",
+      "after": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      "features": [
+        "HD Waterproof Makeup",
+        "Hairstyling & Draping"
+      ]
+    },
+    {
+      "title": "Royal HD Bridal Studio",
+      "oldPrice": "₹19,999",
+      "price": "₹14,999",
+      "tag": "Best Seller",
+      "offerBadge": "25% OFF + FREE FACIAL",
+      "before": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+      "after": "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+      "features": [
+        "MAC / Huda Pro HD Makeup",
+        "Pre-Bridal O3+ Facial"
+      ]
+    }
+  ],
+  "memberships": [
+    {
+      "name": "Gold Privilege Card",
+      "price": "₹1,999 / Year",
+      "badge": "Save ₹8,000+",
+      "perks": [
+        "Flat 30% OFF on All Salon Services",
+        "2 Complimentary Hair Spas"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "client": "Ananya Singh",
+      "service": "Royal HD Bridal Makeup",
+      "text": "My bridal makeup stayed flawless till 5 AM without looking cakey."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will HD or Airbrush bridal makeup look cakey?",
+      "a": "Never. We custom-match international undertones so your skin looks naturally radiant."
+    }
+  ],
+  "customSections": [
+    {
+      "title": "Special Festive Combo Offer",
+      "badge": "LIMITED TIME OFFER",
+      "oldPrice": "₹3,499",
+      "price": "₹1,999",
+      "description": "Hair Spa + O3+ Facial + Haircut at special festive price.",
+      "buttonText": "Claim Offer",
+      "beforeImage": "",
+      "image": ""
+    }
+  ],
+  "lookbookPairs": [
+    {
+      "label": "Smoothening & Gloss",
+      "before": "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80",
+      "after": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "label": "Party Glam Makeover",
+      "before": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80",
+      "after": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Bridal Makeover Transformation",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-woman-getting-her-makeup-done-39875-large.mp4"
+    }
+  ]
+}
