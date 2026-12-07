@@ -138,7 +138,6 @@
       box-shadow: 0 0 18px rgba(0,0,0,0.75);
     }
 
-    /* 3-Bar Classic Drawer */
     .drawer-nav-item.active-item {
       background: linear-gradient(135deg, rgba(232, 202, 122, 0.2) 0%, rgba(159, 120, 38, 0.15) 100%);
       border-color: rgba(223, 190, 111, 0.65);
@@ -270,7 +269,6 @@
           Book Appointment
         </button>
 
-        <!-- 3-Bar (☰) Feature Explorer Button -->
         <button onclick="toggleThreeBarMenu(true)" aria-label="Open Sections Menu" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gold-500/45 bg-espresso/90 hover:border-gold-400 text-gold-300 transition shadow-lg">
           <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -280,7 +278,6 @@
       </div>
     </div>
 
-    <!-- Single-Section Active Filter Bar (Appears when customer selects a specific section from 3-Bar menu) -->
     <div id="focused-section-bar" class="hidden bg-espresso/95 border-t border-gold-500/25 px-4 py-2.5">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
@@ -366,7 +363,6 @@
       </div>
     </div>
 
-    <!-- Custom Extra Offer / Announcement Cards -->
     <div id="custom-sections-wrap" class="hidden pt-8">
       <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-6"></div>
     </div>
@@ -562,8 +558,8 @@
       </div>
       <div>
         <h4 class="font-display text-sm font-bold text-gold-400 uppercase tracking-widest">Direct Desk</h4>
-        <p id="footer-phone" class="text-white text-lg font-semibold mt-3">+91 98350 00000</p>
-        <a id="footer-wa-btn" href="https://wa.me/919835000000" target="_blank" class="inline-block mt-4 classic-btn px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">WhatsApp Concierge</a>
+        <p id="footer-phone" class="text-white text-lg font-semibold mt-3">+91 92416 90036</p>
+        <a id="footer-wa-btn" href="https://wa.me/919241690036" target="_blank" class="inline-block mt-4 classic-btn px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">WhatsApp Concierge</a>
       </div>
     </div>
     <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-stone-500">
@@ -571,11 +567,13 @@
     </div>
   </footer>
 
-  <a id="float-wa" href="https://wa.me/919835000000" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold">
+  <a id="float-wa" href="https://wa.me/919241690036" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold">
     <span>💬</span><span>Book on WhatsApp</span>
   </a>
 
   <script>
+    const OWNER_WHATSAPP = "919241690036";
+
     const DEFAULT_DATA = {
       salonName: "THE BARBER'S BRO",
       tagline: "Classic Unisex Salon & Bridal Atelier",
@@ -595,8 +593,8 @@
       aboutText: "Muzaffarpur's classic luxury unisex salon & royal bridal studio — blending international hair & skin science with timeless hospitality.",
       address: "Club Road, Near Mithanpura Chowk, Muzaffarpur, Bihar 842002",
       hours: "Open Daily: 10:00 AM – 9:00 PM",
-      phone: "+91 98350 00000",
-      whatsappNumber: "919835000000",
+      phone: "+91 92416 90036",
+      whatsappNumber: "919241690036",
       mapLink: "https://maps.google.com/?q=Mithanpura+Muzaffarpur",
       bookingWebhookUrl: "",
       heroBeforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
@@ -692,7 +690,12 @@
     let SITE_DATA = DEFAULT_DATA;
     let ACTIVE_VIEW = 'all';
 
-    // 3-Bar Drawer Toggle & Single-Section View Switcher
+    function getCleanWhatsAppNumber() {
+      const raw = String(SITE_DATA.whatsappNumber || OWNER_WHATSAPP).replace(/\D/g, '');
+      if (!raw || raw === '919835000000' || raw === '9835000000') return OWNER_WHATSAPP;
+      return raw.length === 10 ? '91' + raw : raw;
+    }
+
     function toggleThreeBarMenu(open) {
       const overlay = document.getElementById('three-bar-overlay');
       const drawer = document.getElementById('three-bar-drawer');
@@ -811,6 +814,7 @@
     }
 
     function renderAll() {
+      const waNum = getCleanWhatsAppNumber();
       const topBanner = document.getElementById('top-banner');
       if (SITE_DATA.offerBanner && SITE_DATA.offerBanner.trim()) {
         topBanner.classList.remove('hidden');
@@ -852,10 +856,10 @@
       document.getElementById('footer-about').textContent = SITE_DATA.aboutText;
       document.getElementById('footer-address').textContent = SITE_DATA.address;
       document.getElementById('footer-hours').textContent = SITE_DATA.hours;
-      document.getElementById('footer-phone').textContent = SITE_DATA.phone;
+      document.getElementById('footer-phone').textContent = (SITE_DATA.phone && !SITE_DATA.phone.includes('98350')) ? SITE_DATA.phone : '+91 92416 90036';
       document.getElementById('footer-map-link').href = SITE_DATA.mapLink;
-      document.getElementById('footer-wa-btn').href = `https://wa.me/${SITE_DATA.whatsappNumber}`;
-      document.getElementById('float-wa').href = `https://wa.me/${SITE_DATA.whatsappNumber}`;
+      document.getElementById('footer-wa-btn').href = 'https://wa.me/' + waNum;
+      document.getElementById('float-wa').href = 'https://wa.me/' + waNum;
 
       document.getElementById('hero-ba-slot').innerHTML = buildBAWidget(
         SITE_DATA.heroBeforeImage,
@@ -1071,6 +1075,7 @@
 
     document.getElementById('vip-form').addEventListener('submit', async e => {
       e.preventDefault();
+      const waNum = getCleanWhatsAppNumber();
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
       const service = document.getElementById('cust-service').value.trim();
@@ -1109,7 +1114,7 @@
       }
 
       const msg = `Hello ${SITE_DATA.salonName}! I want to confirm my VIP Booking:%0A• Pass ID: ${code}%0A• Name: ${name}%0A• Phone: ${phone}%0A• Service/Offer: ${service}%0A• Date & Slot: ${date} at ${timeSlot}${notes ? `%0A• Note: ${notes}` : ''}`;
-      window.open(`https://wa.me/${SITE_DATA.whatsappNumber}?text=${msg}`, '_blank');
+      window.open('https://wa.me/' + waNum + '?text=' + msg, '_blank');
     });
 
     (function initDust() {
