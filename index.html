@@ -78,7 +78,6 @@
     }
     #dust-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.45; }
 
-    /* Universal Before/After Component */
     .ba-widget {
       position: relative;
       overflow: hidden;
@@ -209,7 +208,6 @@
         </div>
       </div>
 
-      <!-- Hero Before & After Card -->
       <div class="lg:col-span-5">
         <div class="relative p-3 rounded-[2rem] border border-gold-500/35 bg-espresso/50 shadow-2xl">
           <div id="hero-ba-slot" class="rounded-[1.5rem] overflow-hidden aspect-[4/5]"></div>
@@ -241,7 +239,7 @@
     <div id="concerns-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Custom Extra Sections (Added dynamically from Admin Panel) -->
+  <!-- Custom Extra Sections -->
   <section id="custom-sections-wrap" class="hidden relative z-10 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-8"></div>
   </section>
@@ -267,7 +265,6 @@
         </div>
       </div>
 
-      <!-- Hair Length Price Calculator -->
       <div class="royal-card rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <span class="text-[11px] uppercase tracking-widest text-gold-400">No Hidden Charges</span>
@@ -296,7 +293,7 @@
     </div>
   </section>
 
-  <!-- Royal Bridal Studio (With Before & After Sliders on Every Package) -->
+  <!-- Royal Bridal Studio -->
   <section id="bridal" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-14">
       <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Bridal Atelier</div>
@@ -357,7 +354,17 @@
             <input id="cust-name" type="text" required placeholder="Your Full Name" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
             <input id="cust-phone" type="tel" required placeholder="WhatsApp Mobile Number" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
             <input id="cust-service" type="text" required placeholder="Service or Concern (e.g. Bridal HD, Keratin, Hydra Facial)" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
-            <input id="cust-date" type="date" required class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="cust-date" type="date" required class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
+              <select id="cust-time" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-3 py-3 text-sm focus:border-gold-400 focus:outline-none">
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="01:00 PM">01:00 PM</option>
+                <option value="03:30 PM">03:30 PM</option>
+                <option value="05:30 PM">05:30 PM</option>
+                <option value="07:30 PM">07:30 PM</option>
+              </select>
+            </div>
+            <input id="cust-notes" type="text" placeholder="Any special note (optional)" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
             <button type="submit" class="w-full classic-btn py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest">
               Generate VIP Pass & Confirm on WhatsApp
             </button>
@@ -375,7 +382,7 @@
           <div class="py-5 space-y-3 text-sm">
             <div class="flex justify-between"><span class="text-stone-400">Guest:</span><span id="pass-name" class="font-semibold">VIP Guest</span></div>
             <div class="flex justify-between"><span class="text-stone-400">Service:</span><span id="pass-service" class="font-semibold text-gold-400">Bridal / Salon Studio</span></div>
-            <div class="flex justify-between"><span class="text-stone-400">Date:</span><span id="pass-date" class="font-semibold">Select Date</span></div>
+            <div class="flex justify-between"><span class="text-stone-400">Date & Slot:</span><span id="pass-date" class="font-semibold">Select Date</span></div>
             <div class="flex justify-between"><span class="text-stone-400">Pass ID:</span><span id="pass-code" class="font-mono text-gold-400">TBB-VIP-2026</span></div>
           </div>
           <div class="pt-4 border-t border-gold-500/25 text-xs text-stone-400 flex justify-between items-center">
@@ -432,6 +439,7 @@
       phone: "+91 98350 00000",
       whatsappNumber: "919835000000",
       mapLink: "https://maps.google.com/?q=Mithanpura+Muzaffarpur",
+      bookingWebhookUrl: "",
       heroBeforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
       heroAfterImage: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
       makeovers: [
@@ -510,26 +518,10 @@
       ],
       customSections: [],
       lookbookPairs: [
-        {
-          label: "Smoothening & Gloss",
-          before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80",
-          after: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          label: "Party Glam Makeover",
-          before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80",
-          after: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          label: "Bridal Hair & Veil",
-          before: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80",
-          after: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          label: "Keratin Spa Finish",
-          before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80",
-          after: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80"
-        }
+        { label: "Smoothening & Gloss", before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80", after: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80" },
+        { label: "Party Glam Makeover", before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80", after: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80" },
+        { label: "Bridal Hair & Veil", before: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80", after: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" },
+        { label: "Keratin Spa Finish", before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80", after: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80" }
       ],
       videos: [
         { title: "Bridal Makeover Transformation", url: "https://assets.mixkit.co/videos/preview/mixkit-woman-getting-her-makeup-done-39875-large.mp4" },
@@ -540,7 +532,6 @@
 
     let SITE_DATA = DEFAULT_DATA;
 
-    // Reusable Before/After HTML Builder
     function buildBAWidget(beforeUrl, afterUrl, extraClasses = 'w-full h-full', badgeText = '') {
       const safeBefore = beforeUrl || afterUrl;
       const safeAfter = afterUrl || beforeUrl;
@@ -557,7 +548,6 @@
       `;
     }
 
-    // Activate All Before/After Sliders on Page
     function bindAllBAWidgets() {
       document.querySelectorAll('[data-ba="true"]').forEach(box => {
         const beforeLayer = box.querySelector('.ba-before-layer');
@@ -613,14 +603,12 @@
       document.getElementById('footer-wa-btn').href = `https://wa.me/${SITE_DATA.whatsappNumber}`;
       document.getElementById('float-wa').href = `https://wa.me/${SITE_DATA.whatsappNumber}`;
 
-      // Hero Before/After
       document.getElementById('hero-ba-slot').innerHTML = buildBAWidget(
-        SITE_DATA.heroBeforeImage || SITE_DATA.beforeImage,
-        SITE_DATA.heroAfterImage || SITE_DATA.heroImage,
+        SITE_DATA.heroBeforeImage,
+        SITE_DATA.heroAfterImage,
         'w-full h-full'
       );
 
-      // Multi Makeovers Grid
       document.getElementById('makeovers-grid').innerHTML = (SITE_DATA.makeovers || []).map(m => `
         <div class="royal-card rounded-3xl overflow-hidden flex flex-col">
           <div class="h-72">
@@ -638,7 +626,6 @@
         </div>
       `).join('');
 
-      // Concerns
       document.getElementById('concerns-grid').innerHTML = (SITE_DATA.concerns || []).map(c => `
         <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
@@ -656,7 +643,6 @@
         </div>
       `).join('');
 
-      // Custom Extra Sections (supports Before & After too!)
       const customList = SITE_DATA.customSections || [];
       const customWrap = document.getElementById('custom-sections-wrap');
       if (customList.length > 0) {
@@ -683,7 +669,6 @@
 
       renderServices();
 
-      // Bridal Packages (Each with Before & After Slider)
       document.getElementById('bridal-grid').innerHTML = (SITE_DATA.bridalPackages || []).map(b => `
         <div class="royal-card rounded-3xl overflow-hidden flex flex-col">
           <div class="h-64">
@@ -704,7 +689,6 @@
         </div>
       `).join('');
 
-      // Memberships
       document.getElementById('memberships-grid').innerHTML = (SITE_DATA.memberships || []).map(m => `
         <div class="royal-card rounded-3xl p-8 border border-gold-500/40 flex flex-col justify-between">
           <div>
@@ -721,7 +705,6 @@
         </div>
       `).join('');
 
-      // Videos
       document.getElementById('videos-grid').innerHTML = (SITE_DATA.videos || []).map(v => `
         <div class="royal-card rounded-2xl overflow-hidden">
           <video src="${v.url}" class="w-full aspect-[9/14] object-cover bg-black" controls muted playsinline loop></video>
@@ -729,7 +712,6 @@
         </div>
       `).join('');
 
-      // Lookbook Before & After Cards
       document.getElementById('photos-grid').innerHTML = (SITE_DATA.lookbookPairs || []).map(p => `
         <div class="royal-card rounded-2xl overflow-hidden">
           <div class="aspect-square">
@@ -741,7 +723,6 @@
         </div>
       `).join('');
 
-      // Reviews & FAQs
       document.getElementById('reviews-list').innerHTML = (SITE_DATA.reviews || []).map(r => `
         <div class="royal-card rounded-2xl p-5">
           <div class="flex justify-between items-center">
@@ -760,7 +741,6 @@
         </details>
       `).join('');
 
-      // Bind interactive sliding on all Before/After widgets
       bindAllBAWidgets();
     }
 
@@ -799,23 +779,64 @@
     document.getElementById('hair-length').addEventListener('change', updateCalc);
     document.getElementById('hair-treatment').addEventListener('change', updateCalc);
 
-    // VIP Pass
-    document.getElementById('cust-name').addEventListener('input', e => document.getElementById('pass-name').textContent = e.target.value || 'VIP Guest');
-    document.getElementById('cust-service').addEventListener('input', e => document.getElementById('pass-service').textContent = e.target.value || 'Bridal / Salon Studio');
-    document.getElementById('cust-date').addEventListener('change', e => document.getElementById('pass-date').textContent = e.target.value);
-    document.getElementById('vip-form').addEventListener('submit', e => {
+    // VIP Pass Live Preview + Save Booking for Admin Panel + WhatsApp
+    function syncPassPreview() {
+      document.getElementById('pass-name').textContent = document.getElementById('cust-name').value || 'VIP Guest';
+      document.getElementById('pass-service').textContent = document.getElementById('cust-service').value || 'Bridal / Salon Studio';
+      const d = document.getElementById('cust-date').value;
+      const t = document.getElementById('cust-time').value;
+      document.getElementById('pass-date').textContent = d ? `${d} (${t})` : 'Select Date';
+    }
+    document.getElementById('cust-name').addEventListener('input', syncPassPreview);
+    document.getElementById('cust-service').addEventListener('input', syncPassPreview);
+    document.getElementById('cust-date').addEventListener('change', syncPassPreview);
+    document.getElementById('cust-time').addEventListener('change', syncPassPreview);
+
+    document.getElementById('vip-form').addEventListener('submit', async e => {
       e.preventDefault();
-      const name = document.getElementById('cust-name').value;
-      const phone = document.getElementById('cust-phone').value;
-      const service = document.getElementById('cust-service').value;
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const service = document.getElementById('cust-service').value.trim();
       const date = document.getElementById('cust-date').value;
+      const timeSlot = document.getElementById('cust-time').value;
+      const notes = document.getElementById('cust-notes').value.trim();
       const code = 'TBB-' + Math.floor(1000 + Math.random() * 9000);
       document.getElementById('pass-code').textContent = code;
-      const msg = `Hello ${SITE_DATA.salonName}! I want to book my VIP Pass (25% OFF):%0A• Name: ${name}%0A• Phone: ${phone}%0A• Service: ${service}%0A• Date: ${date}%0A• Pass ID: ${code}`;
+
+      const bookingRecord = {
+        id: code,
+        name,
+        phone,
+        service,
+        date,
+        timeSlot,
+        notes,
+        status: 'Pending',
+        bookedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+      };
+
+      // Save to Local Storage (visible in Admin Panel)
+      try {
+        const existing = JSON.parse(localStorage.getItem('tbb_customer_bookings') || '[]');
+        existing.unshift(bookingRecord);
+        localStorage.setItem('tbb_customer_bookings', JSON.stringify(existing));
+      } catch (err) {}
+
+      // Optional Cloud Webhook Sync (if owner sets Formspree / Webhook URL in Admin)
+      if (SITE_DATA.bookingWebhookUrl) {
+        try {
+          fetch(SITE_DATA.bookingWebhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(bookingRecord)
+          });
+        } catch (err) {}
+      }
+
+      const msg = `Hello ${SITE_DATA.salonName}! I want to confirm my VIP Booking (25% OFF):%0A• Pass ID: ${code}%0A• Name: ${name}%0A• Phone: ${phone}%0A• Service: ${service}%0A• Date & Slot: ${date} at ${timeSlot}${notes ? `%0A• Note: ${notes}` : ''}`;
       window.open(`https://wa.me/${SITE_DATA.whatsappNumber}?text=${msg}`, '_blank');
     });
 
-    // Subtle Classic Floating Gold Dust
     (function initDust() {
       const c = document.getElementById('dust-canvas');
       const ctx = c.getContext('2d');
