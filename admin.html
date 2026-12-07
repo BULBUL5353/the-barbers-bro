@@ -270,7 +270,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-base font-bold text-gold-400">Makeover Reels &amp; Videos</h2>
-            <p class="text-xs text-stone-400">Apne Instagram Reel ya video ka link paste karein ya naya video card add karein</p>
+            <p class="text-xs text-stone-400">Apni video ka link ya `./video-name.mp4` paste karein</p>
           </div>
           <button onclick="DATA.videos.unshift({title:'New Salon Reel',url:'https://assets.mixkit.co/videos/preview/mixkit-woman-getting-her-makeup-done-39875-large.mp4'}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Video Card</button>
         </div>
@@ -347,8 +347,8 @@
       aboutText: "Muzaffarpur's classic luxury unisex salon & royal bridal studio — blending international hair & skin science with timeless hospitality.",
       address: "Club Road, Near Mithanpura Chowk, Muzaffarpur, Bihar 842002",
       hours: "Open Daily: 10:00 AM – 9:00 PM",
-      phone: "+91 98350 00000",
-      whatsappNumber: "919835000000",
+      phone: "+91 92416 90036",
+      whatsappNumber: "919241690036",
       mapLink: "https://maps.google.com/?q=Mithanpura+Muzaffarpur",
       bookingWebhookUrl: "",
       heroBeforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
@@ -389,7 +389,6 @@
       ]
     };
 
-    // Automatic Image Compressor (No Cloudinary/Server Needed)
     function compressImageToDataURL(file, maxWidth = 900, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -537,6 +536,12 @@
             ...remote,
             announcement: { ...DATA.announcement, ...(remote.announcement || {}) }
           };
+          if (!DATA.whatsappNumber || String(DATA.whatsappNumber).includes('98350')) {
+            DATA.whatsappNumber = '919241690036';
+          }
+          if (!DATA.phone || String(DATA.phone).includes('98350')) {
+            DATA.phone = '+91 92416 90036';
+          }
         }
       } catch (e) {}
 
