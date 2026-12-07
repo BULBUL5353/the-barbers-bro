@@ -78,7 +78,7 @@
         <div class="w-11 h-11 rounded-full bg-espresso border border-gold-500/60 flex items-center justify-center font-display text-gold-400 font-bold text-lg">BB</div>
         <div>
           <h1 class="font-display text-lg sm:text-xl font-bold classic-gold-text">THE BARBER'S BRO — OWNER ATELIER</h1>
-          <p class="text-xs text-stone-400">One-click announcements, treatment offers, bookings & Before/After media</p>
+          <p class="text-xs text-stone-400">One-click announcements, treatment offers, bookings &amp; Before/After media</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2.5">
@@ -90,38 +90,37 @@
     <!-- Clean Category Navigation Tabs -->
     <div class="flex gap-2 overflow-x-auto pb-1">
       <button onclick="switchTab('announcements')" id="tab-btn-announcements" class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
-        📢 Announcements & Offers
+        📢 Announcements &amp; Offers
       </button>
       <button onclick="switchTab('bookings')" id="tab-btn-bookings" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
         📅 Customer Bookings <span id="booking-count-badge" class="ml-1 px-2 py-0.5 rounded-full bg-black/30 text-[10px]">0</span>
       </button>
       <button onclick="switchTab('services')" id="tab-btn-services" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
-        💇 Treatments & Offer Prices
+        💇 Treatments &amp; Offer Prices
       </button>
       <button onclick="switchTab('bridal')" id="tab-btn-bridal" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
         💍 Bridal Studio
       </button>
       <button onclick="switchTab('beforeafter')" id="tab-btn-beforeafter" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
-        ✨ Before & After Sliders
+        ✨ Before &amp; After Sliders
       </button>
       <button onclick="switchTab('media')" id="tab-btn-media" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
-        🎬 Videos & Reels
+        🎬 Videos &amp; Reels
       </button>
       <button onclick="switchTab('saloninfo')" id="tab-btn-saloninfo" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
-        📍 Address, VIP & FAQs
+        📍 Address, VIP &amp; FAQs
       </button>
       <button onclick="switchTab('settings')" id="tab-btn-settings" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-gold-500/25 bg-espresso/70 text-xs tracking-wide transition">
-        ⚙️ Cloud & PIN
+        ⚙️ Cloud &amp; PIN
       </button>
     </div>
 
-    <!-- TAB 1: ANNOUNCEMENTS & OFFERS (ONE-CLICK CONTROL) -->
+    <!-- TAB 1: ANNOUNCEMENTS & OFFERS -->
     <div id="tab-announcements" class="tab-content space-y-6">
-      <!-- Top Ribbon + Royal Spotlight Box -->
       <div class="royal-panel rounded-3xl p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/15 pb-4">
           <div>
-            <h2 class="font-display text-lg font-bold text-gold-400">1. Website Top Banner & Royal Spotlight Announcement</h2>
+            <h2 class="font-display text-lg font-bold text-gold-400">1. Website Top Banner &amp; Royal Spotlight Announcement</h2>
             <p class="text-xs text-stone-400">Yahan se ek baar mein change karein — customers ko website kholte hi saaf-saaf dikhega</p>
           </div>
           <div class="flex flex-wrap items-center gap-4 text-xs">
@@ -138,19 +137,19 @@
 
         <div class="grid sm:grid-cols-2 gap-4 text-xs">
           <div class="sm:col-span-2">
-            <label class="text-stone-400">Top Scrolling / Ribbon Announcement Line (Sabse upar wali patti)</label>
+            <label class="text-stone-400">Top Scrolling / Ribbon Announcement Line</label>
             <input id="f-offerBanner" type="text" placeholder="✨ Flat 25% OFF on Bridal & Keratin..." class="mt-1 w-full bg-obsidian border border-gold-500/25 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
           <div>
-            <label class="text-stone-400">Spotlight Badge Text (e.g. MEGA ANNOUNCEMENT / BRIDAL OFFER)</label>
+            <label class="text-stone-400">Spotlight Badge Text (e.g. MEGA ANNOUNCEMENT)</label>
             <input id="ann-badge" type="text" class="mt-1 w-full bg-obsidian border border-gold-500/25 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
           <div>
-            <label class="text-stone-400">Validity / Sub-Tag (e.g. Valid Till Sunday / Wedding Special)</label>
+            <label class="text-stone-400">Validity / Sub-Tag (e.g. Valid Till Sunday)</label>
             <input id="ann-validity" type="text" class="mt-1 w-full bg-obsidian border border-gold-500/25 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
           <div class="sm:col-span-2">
-            <label class="text-stone-400">Main Announcement Headline (Bade golden aksharon mein)</label>
+            <label class="text-stone-400">Main Announcement Headline</label>
             <input id="ann-title" type="text" class="mt-1 w-full bg-obsidian border border-gold-500/25 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
           </div>
           <div class="sm:col-span-2">
@@ -164,11 +163,10 @@
         </div>
       </div>
 
-      <!-- Extra Combo Offer / Announcement Cards -->
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base font-bold text-gold-400">2. Extra Combo Offer & Announcement Cards (Add / Edit / Remove)</h2>
+            <h2 class="font-display text-base font-bold text-gold-400">2. Extra Combo Offer &amp; Announcement Cards (Add / Edit / Remove)</h2>
             <p class="text-xs text-stone-400">Alag se koi bhi Festive Combo, Couple Offer, ya Nayi Service Launch card jodein</p>
           </div>
           <button onclick="addCustomSection()" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add New Offer Card</button>
@@ -182,7 +180,7 @@
       <div class="royal-panel rounded-3xl p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-500/15 pb-4">
           <div>
-            <h2 class="font-display text-lg font-bold text-gold-400">Customer VIP Bookings & Appointments</h2>
+            <h2 class="font-display text-lg font-bold text-gold-400">Customer VIP Bookings &amp; Appointments</h2>
             <p class="text-xs text-stone-400 mt-0.5">Har customer ka naam, mobile number, service, date, time slot aur VIP Pass ID yahan dikhega</p>
           </div>
           <div class="flex gap-2">
@@ -194,13 +192,13 @@
       </div>
     </div>
 
-    <!-- TAB 3: TREATMENTS, SERVICES & LIVE OFFERS -->
+    <!-- TAB 3: TREATMENTS & OFFER PRICES -->
     <div id="tab-services" class="tab-content hidden space-y-6">
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base font-bold text-gold-400">A. Full Salon Treatments & Rate Card (With Offer Tag & Cut Price)</h2>
-            <p class="text-xs text-stone-400">Kisi bhi treatment par offer lagane ke liye uske saamne <b>Offer Badge</b> (e.g. 30% OFF) aur <b>Old Price</b> likhein</p>
+            <h2 class="font-display text-base font-bold text-gold-400">A. Full Salon Treatments &amp; Rate Card (With Offer Tag &amp; Cut Price)</h2>
+            <p class="text-xs text-stone-400">Kisi bhi treatment par offer lagane ke liye uske saamne Offer Badge aur Old Price likhein</p>
           </div>
           <button onclick="DATA.services.unshift({name:'New Treatment',category:'Hair',oldPrice:'₹1,999',price:'₹1,299',offerBadge:'NEW OFFER',desc:'Treatment details'}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Treatment</button>
         </div>
@@ -210,7 +208,7 @@
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base font-bold text-gold-400">B. Skin, Hair & Makeup Problem-Solver Cards (With Offer Tag)</h2>
+            <h2 class="font-display text-base font-bold text-gold-400">B. Skin, Hair &amp; Makeup Problem-Solver Cards</h2>
             <p class="text-xs text-stone-400">Customer ki problem ke solution treatment par bhi special offer badge aur discount laga sakte hain</p>
           </div>
           <button onclick="DATA.concerns.unshift({problem:'New Hair/Skin Problem',solution:'Recommended Treatment',oldPrice:'₹1,999',price:'₹1,299',offerBadge:'SPECIAL OFFER',desc:'Details'}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Problem Card</button>
@@ -224,7 +222,7 @@
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-lg font-bold text-gold-400">Royal Bridal Packages (Before & After + Offer Badge + Pricing)</h2>
+            <h2 class="font-display text-lg font-bold text-gold-400">Royal Bridal Packages (Before &amp; After + Offer Badge + Pricing)</h2>
             <p class="text-xs text-stone-400">Har bridal package ki Before/After photos, Offer Tag, Old Price aur New Price edit karein</p>
           </div>
           <button onclick="DATA.bridalPackages.unshift({title:'New Bridal Package',oldPrice:'₹15,000',price:'₹11,999',tag:'New',offerBadge:'SAVE ₹3,000',before:'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80',after:'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80',features:['HD Makeup','Hairstyling']}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Bridal Package</button>
@@ -236,7 +234,7 @@
     <!-- TAB 5: BEFORE & AFTER SLIDERS -->
     <div id="tab-beforeafter" class="tab-content hidden space-y-6">
       <div class="royal-panel rounded-3xl p-6 space-y-4">
-        <h2 class="font-display text-base font-bold text-gold-400">A. Hero Top Banner — Before & After Photos</h2>
+        <h2 class="font-display text-base font-bold text-gold-400">A. Hero Top Banner — Before &amp; After Photos</h2>
         <div class="grid sm:grid-cols-2 gap-4 text-xs">
           <div class="bg-obsidian/80 p-4 rounded-2xl border border-gold-500/20 space-y-2">
             <p class="font-semibold text-stone-300">Hero BEFORE Photo</p>
@@ -255,7 +253,7 @@
 
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-display text-base font-bold text-gold-400">B. Main Transformations Showcase (Before & After Cards)</h2>
+          <h2 class="font-display text-base font-bold text-gold-400">B. Main Transformations Showcase (Before &amp; After Cards)</h2>
           <button onclick="DATA.makeovers.unshift({title:'New Makeover',tag:'Salon Result',before:'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80',after:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',desc:'Amazing result'}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Makeover Card</button>
         </div>
         <div id="admin-makeovers-list" class="grid md:grid-cols-3 gap-4"></div>
@@ -263,7 +261,7 @@
 
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-display text-base font-bold text-gold-400">C. Lookbook Portfolio (Before & After Pairs)</h2>
+          <h2 class="font-display text-base font-bold text-gold-400">C. Lookbook Portfolio (Before &amp; After Pairs)</h2>
           <button onclick="DATA.lookbookPairs.unshift({label:'New Lookbook Makeover',before:'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80',after:'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80'}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Lookbook Pair</button>
         </div>
         <div id="admin-lookbook-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -274,7 +272,7 @@
     <div id="tab-media" class="tab-content hidden">
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-display text-base font-bold text-gold-400">Makeover Reels & Videos (Upload from Phone Gallery)</h2>
+          <h2 class="font-display text-base font-bold text-gold-400">Makeover Reels &amp; Videos (Upload from Phone Gallery)</h2>
           <label class="classic-btn font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">➕ Add Video from Gallery<input type="file" accept="video/*" class="hidden" onchange="addGalleryVideo(this)" /></label>
         </div>
         <div id="admin-videos-list" class="grid sm:grid-cols-3 gap-4"></div>
@@ -284,7 +282,7 @@
     <!-- TAB 7: SALON INFO, VIP CARDS, REVIEWS & FAQS -->
     <div id="tab-saloninfo" class="tab-content hidden space-y-6">
       <div class="royal-panel rounded-3xl p-6 space-y-4">
-        <h2 class="font-display text-base font-bold text-gold-400">A. Salon Address, Phone, Timings & Headlines</h2>
+        <h2 class="font-display text-base font-bold text-gold-400">A. Salon Address, Phone, Timings &amp; Headlines</h2>
         <div class="grid sm:grid-cols-2 gap-4 text-xs">
           <div><label class="text-stone-400">Salon Name</label><input id="f-salonName" type="text" class="mt-1 w-full bg-obsidian border border-gold-500/20 rounded-xl px-3 py-2.5 text-sm" /></div>
           <div><label class="text-stone-400">Tagline</label><input id="f-tagline" type="text" class="mt-1 w-full bg-obsidian border border-gold-500/20 rounded-xl px-3 py-2.5 text-sm" /></div>
@@ -310,7 +308,7 @@
 
       <div class="royal-panel rounded-3xl p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-display text-base font-bold text-gold-400">C. Client Reviews & Bridal FAQs</h2>
+          <h2 class="font-display text-base font-bold text-gold-400">C. Client Reviews &amp; Bridal FAQs</h2>
           <div class="flex gap-2">
             <button onclick="DATA.reviews.unshift({client:'Happy Client',service:'Bridal / Hair',text:'Amazing experience!'}); renderAllAdmin();" class="classic-btn font-bold px-3 py-1.5 rounded-lg text-xs">➕ Add Review</button>
             <button onclick="DATA.faqs.unshift({q:'New Question?',a:'Clear answer here.'}); renderAllAdmin();" class="classic-btn font-bold px-3 py-1.5 rounded-lg text-xs">➕ Add FAQ</button>
@@ -321,10 +319,10 @@
       </div>
     </div>
 
-    <!-- TAB 8: CLOUD, BOOKING WEBHOOK & PIN SETTINGS -->
+    <!-- TAB 8: CLOUD & PIN SETTINGS -->
     <div id="tab-settings" class="tab-content hidden">
       <div class="royal-panel rounded-3xl p-6 space-y-6 text-xs">
-        <h2 class="font-display text-lg font-bold text-gold-400">Cloud Gallery, Auto-Publish & Security Settings</h2>
+        <h2 class="font-display text-lg font-bold text-gold-400">Cloud Gallery, Auto-Publish &amp; Security Settings</h2>
         <div class="grid sm:grid-cols-2 gap-5">
           <div class="space-y-2.5 bg-obsidian/80 p-5 rounded-2xl border border-gold-500/20">
             <p class="font-bold text-sm text-gold-300">1. Cloudinary Phone Gallery Upload</p>
@@ -338,7 +336,7 @@
           </div>
           <div class="space-y-2.5 bg-obsidian/80 p-5 rounded-2xl border border-gold-500/20">
             <p class="font-bold text-sm text-gold-300">3. Cross-Device Booking Email / Webhook (Optional)</p>
-            <input id="f-bookingWebhookUrl" type="text" placeholder="Formspree / Webhook URL (e.g. https://formspree.io/f/xxxx)" class="w-full bg-espresso border border-white/15 rounded-xl px-3.5 py-2.5" />
+            <input id="f-bookingWebhookUrl" type="text" placeholder="Formspree / Webhook URL" class="w-full bg-espresso border border-white/15 rounded-xl px-3.5 py-2.5" />
             <p class="text-[11px] text-stone-400">Isse har customer booking aapke Gmail par bhi aayegi.</p>
           </div>
           <div class="space-y-2.5 bg-obsidian/80 p-5 rounded-2xl border border-gold-500/20">
@@ -459,18 +457,13 @@
       document.getElementById('booking-count-badge').textContent = list.length;
       const box = document.getElementById('bookings-list');
       if (list.length === 0) {
-        box.innerHTML = `
-          <div class="md:col-span-2 text-center py-12 bg-obsidian/60 rounded-2xl border border-gold-500/15">
-            <p class="font-display text-base text-gold-300">No Bookings Recorded Yet</p>
-            <p class="text-xs text-stone-400 mt-1">Jab bhi koi customer website se VIP Pass book karega, uska naam, phone, service aur date yahan show hoga.</p>
-          </div>
-        `;
+        box.innerHTML = '<div class="md:col-span-2 text-center py-12 bg-obsidian/60 rounded-2xl border border-gold-500/15"><p class="font-display text-base text-gold-300">No Bookings Recorded Yet</p><p class="text-xs text-stone-400 mt-1">Jab bhi koi customer website se VIP Pass book karega, uska naam, phone, service aur date yahan show hoga.</p></div>';
         return;
       }
       box.innerHTML = list.map((b, idx) => {
         const cleanPhone = (b.phone || '').replace(/\D/g, '');
         const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-        const replyMsg = `Hello ${b.name}! Your VIP Booking (${b.id}) at ${DATA.salonName} for ${b.service} on ${b.date} (${b.timeSlot || ''}) is CONFIRMED. See you soon!`;
+        const replyMsg = 'Hello ' + b.name + '! Your VIP Booking (' + b.id + ') at ' + DATA.salonName + ' for ' + b.service + ' on ' + b.date + ' (' + (b.timeSlot || '') + ') is CONFIRMED. See you soon!';
         return `
           <div class="bg-obsidian/90 border border-gold-500/25 rounded-2xl p-5 space-y-3">
             <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
@@ -487,14 +480,12 @@
             </div>
             <div class="text-xs space-y-1.5 text-stone-300">
               <p><span class="text-stone-400">Service / Offer:</span> <strong class="text-gold-300">${b.service}</strong></p>
-              <p><span class="text-stone-400">Appointment:</span> <strong>${b.date}</strong> ${b.timeSlot ? `at <strong>${b.timeSlot}</strong>` : ''}</p>
-              ${b.notes ? `<p><span class="text-stone-400">Note:</span> ${b.notes}</p>` : ''}
+              <p><span class="text-stone-400">Appointment:</span> <strong>${b.date}</strong> ${b.timeSlot ? 'at <strong>' + b.timeSlot + '</strong>' : ''}</p>
+              ${b.notes ? '<p><span class="text-stone-400">Note:</span> ' + b.notes + '</p>' : ''}
               <p class="text-[11px] text-stone-500">Booked on: ${b.bookedAt || ''}</p>
             </div>
             <div class="flex gap-2 pt-2">
-              <a href="https://wa.me/${waPhone}?text=${encodeURIComponent(replyMsg)}" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-xs">
-                💬 Confirm on WhatsApp
-              </a>
+              <a href="https://wa.me/${waPhone}?text=${encodeURIComponent(replyMsg)}" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-xs">💬 Confirm on WhatsApp</a>
               <button onclick="deleteBooking(${idx})" class="px-3.5 py-2 rounded-xl bg-red-900/60 hover:bg-red-800 text-white text-xs font-bold">🗑️</button>
             </div>
           </div>
@@ -558,7 +549,6 @@
     }
 
     function renderAllAdmin() {
-      // Extra Offer / Announcement Cards
       document.getElementById('admin-custom-list').innerHTML = (DATA.customSections || []).map((sec, i) => `
         <div class="grid sm:grid-cols-12 gap-2 bg-obsidian/80 p-4 rounded-2xl border border-gold-500/25 text-xs items-center">
           <input type="text" value="${sec.title || ''}" onchange="DATA.customSections[${i}].title=this.value" placeholder="Offer / Announcement Title" class="sm:col-span-3 bg-espresso border border-white/10 rounded-lg px-3 py-2" />
@@ -572,7 +562,6 @@
         </div>
       `).join('');
 
-      // Treatments / Services (With Offer Badge & Old Cut Price)
       document.getElementById('admin-services-list').innerHTML = (DATA.services || []).map((s, i) => `
         <div class="grid sm:grid-cols-12 gap-2 bg-obsidian/80 p-3.5 rounded-xl border border-white/10 text-xs items-center">
           <input type="text" value="${s.name}" onchange="DATA.services[${i}].name=this.value" placeholder="Treatment Name" class="sm:col-span-3 bg-espresso border border-white/10 rounded-lg px-2.5 py-2 font-semibold" />
@@ -587,7 +576,6 @@
         </div>
       `).join('');
 
-      // Problem-Solver Cards (With Offer Tag & Old Cut Price)
       document.getElementById('admin-concerns-list').innerHTML = (DATA.concerns || []).map((c, i) => `
         <div class="grid sm:grid-cols-12 gap-2 bg-obsidian/80 p-3.5 rounded-xl border border-white/10 text-xs items-center">
           <input type="text" value="${c.problem}" onchange="DATA.concerns[${i}].problem=this.value" placeholder="Problem" class="sm:col-span-3 bg-espresso border border-white/10 rounded-lg px-2.5 py-2" />
@@ -600,7 +588,6 @@
         </div>
       `).join('');
 
-      // Bridal Packages (With Offer Tag & Old Cut Price)
       document.getElementById('admin-bridal-list').innerHTML = (DATA.bridalPackages || []).map((b, i) => `
         <div class="bg-obsidian/80 p-4 rounded-2xl border border-gold-500/20 space-y-2 text-xs">
           <div class="grid grid-cols-2 gap-2">
@@ -616,7 +603,7 @@
             </div>
           </div>
           <input type="text" value="${b.title}" onchange="DATA.bridalPackages[${i}].title=this.value" placeholder="Package Title" class="w-full bg-espresso border border-white/10 rounded-lg px-3 py-2 font-semibold" />
-          <input type="text" value="${b.offerBadge || ''}" onchange="DATA.bridalPackages[${i}].offerBadge=this.value" placeholder="Offer Ribbon (e.g. 25% OFF + FREE FACIAL)" class="w-full bg-espresso border border-amber-500/35 text-amber-300 rounded-lg px-3 py-2" />
+          <input type="text" value="${b.offerBadge || ''}" onchange="DATA.bridalPackages[${i}].offerBadge=this.value" placeholder="Offer Ribbon (e.g. 25% OFF)" class="w-full bg-espresso border border-amber-500/35 text-amber-300 rounded-lg px-3 py-2" />
           <div class="grid grid-cols-3 gap-2">
             <input type="text" value="${b.oldPrice || ''}" onchange="DATA.bridalPackages[${i}].oldPrice=this.value" placeholder="Old Price" class="bg-espresso border border-white/10 rounded-lg px-2.5 py-2" />
             <input type="text" value="${b.price}" onchange="DATA.bridalPackages[${i}].price=this.value" placeholder="Offer Price" class="bg-espresso border border-white/10 rounded-lg px-2.5 py-2 font-bold text-gold-300" />
@@ -627,7 +614,6 @@
         </div>
       `).join('');
 
-      // Makeovers Before/After
       document.getElementById('admin-makeovers-list').innerHTML = (DATA.makeovers || []).map((m, i) => `
         <div class="bg-obsidian/80 p-4 rounded-2xl border border-gold-500/20 space-y-2 text-xs">
           <div class="grid grid-cols-2 gap-2">
@@ -649,7 +635,6 @@
         </div>
       `).join('');
 
-      // Lookbook Pairs
       document.getElementById('admin-lookbook-list').innerHTML = (DATA.lookbookPairs || []).map((p, i) => `
         <div class="bg-obsidian/80 p-3 rounded-2xl border border-gold-500/20 space-y-2 text-xs">
           <div class="grid grid-cols-2 gap-1.5">
@@ -667,7 +652,6 @@
         </div>
       `).join('');
 
-      // Videos
       document.getElementById('admin-videos-list').innerHTML = (DATA.videos || []).map((v, i) => `
         <div class="bg-obsidian/80 p-3 rounded-2xl border border-gold-500/20 space-y-2">
           <video src="${v.url}" class="w-full h-44 object-cover rounded-lg bg-black" controls muted></video>
@@ -676,7 +660,6 @@
         </div>
       `).join('');
 
-      // Memberships
       document.getElementById('admin-memberships-list').innerHTML = (DATA.memberships || []).map((m, i) => `
         <div class="bg-obsidian/80 p-4 rounded-2xl border border-gold-500/20 space-y-2 text-xs">
           <input type="text" value="${m.name}" onchange="DATA.memberships[${i}].name=this.value" class="w-full bg-espresso border border-white/10 rounded-lg px-3 py-2" />
@@ -689,7 +672,6 @@
         </div>
       `).join('');
 
-      // Reviews
       document.getElementById('admin-reviews-list').innerHTML = (DATA.reviews || []).map((r, i) => `
         <div class="grid sm:grid-cols-12 gap-2 bg-obsidian/80 p-3 rounded-xl border border-white/10 text-xs">
           <input type="text" value="${r.client}" onchange="DATA.reviews[${i}].client=this.value" class="sm:col-span-3 bg-espresso border border-white/10 rounded-lg px-3 py-2" />
@@ -699,7 +681,6 @@
         </div>
       `).join('');
 
-      // FAQs
       document.getElementById('admin-faqs-list').innerHTML = (DATA.faqs || []).map((f, i) => `
         <div class="grid sm:grid-cols-12 gap-2 bg-obsidian/80 p-3 rounded-xl border border-white/10 text-xs">
           <input type="text" value="${f.q}" onchange="DATA.faqs[${i}].q=this.value" class="sm:col-span-5 bg-espresso border border-white/10 rounded-lg px-3 py-2" />
@@ -734,7 +715,7 @@
       const fd = new FormData();
       fd.append('file', file);
       fd.append('upload_preset', preset);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/${resourceType}/upload`, {
+      const res = await fetch('https://api.cloudinary.com/v1_1/' + cloud + '/' + resourceType + '/upload', {
         method: 'POST',
         body: fd
       });
@@ -806,18 +787,18 @@
         return;
       }
       const content = btoa(unescape(encodeURIComponent(JSON.stringify(collectData(), null, 2))));
-      const apiUrl = `https://api.github.com/repos/${repo}/contents/site-data.json`;
+      const apiUrl = 'https://api.github.com/repos/' + repo + '/contents/site-data.json';
       try {
         let sha;
-        const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        const getRes = await fetch(apiUrl, { headers: { Authorization: 'Bearer ' + token } });
         if (getRes.ok) {
           const existing = await getRes.json();
           sha = existing.sha;
         }
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
-          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: 'Update announcements & offers via Owner Atelier', content, sha })
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Update website via Owner Atelier', content, sha })
         });
         if (putRes.ok) {
           alert('Published Live! 30 second mein website par saare changes dikhne lagenge.');
