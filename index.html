@@ -69,6 +69,11 @@
       transform: translateY(-3px);
       box-shadow: 0 16px 35px -12px rgba(0, 0, 0, 0.75);
     }
+    .announcement-glow {
+      background: linear-gradient(135deg, rgba(44, 33, 16, 0.95) 0%, rgba(18, 14, 10, 0.98) 50%, rgba(44, 33, 16, 0.95) 100%);
+      border: 1px solid rgba(223, 190, 111, 0.55);
+      box-shadow: 0 0 40px -10px rgba(201, 162, 75, 0.32);
+    }
     .ornament-divider {
       display: flex; align-items: center; justify-content: center; gap: 12px;
     }
@@ -138,8 +143,24 @@
 
   <canvas id="dust-canvas"></canvas>
 
+  <!-- Optional Welcome Announcement Modal -->
+  <div id="promo-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="announcement-glow rounded-3xl max-w-md w-full p-7 sm:p-8 text-center relative">
+      <button onclick="closePromoModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold">✕</button>
+      <span id="modal-badge" class="inline-block px-3.5 py-1 rounded-full bg-gold-500 text-obsidian text-[11px] font-bold uppercase tracking-widest">Special Announcement</span>
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold mt-4 classic-gold-text">Royal Bridal & Makeover Offer</h3>
+      <p id="modal-desc" class="text-stone-200 text-sm mt-3 leading-relaxed">Book your Bridal Makeup or Keratin Hair Treatment today and get Flat 25% OFF + Complimentary O3+ Glow Facial!</p>
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button id="modal-cta-btn" onclick="claimAnnouncementOffer()" class="w-full classic-btn py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest">
+          Claim This Offer Now
+        </button>
+        <button onclick="closePromoModal()" class="text-xs text-stone-400 hover:text-white py-1">Continue to Website</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Offer Ribbon -->
-  <div id="top-banner" class="relative z-20 bg-gradient-to-r from-espresso via-amber-900/40 to-espresso border-b border-gold-500/30 text-center py-2.5 px-4 text-xs sm:text-sm text-gold-300 tracking-wide">
+  <div id="top-banner" class="relative z-20 bg-gradient-to-r from-espresso via-amber-900/50 to-espresso border-b border-gold-500/35 text-center py-2.5 px-4 text-xs sm:text-sm text-gold-300 font-medium tracking-wide">
     ✨ Royal Bridal & Makeover Season: Flat 25% OFF on Bridal Packages, Keratin & Hydra Facials in Muzaffarpur!
   </div>
 
@@ -156,12 +177,12 @@
         </div>
       </a>
       <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-widest text-stone-300">
+        <a href="#announcements" class="text-gold-400 font-semibold hover:text-gold-300 transition">Offers</a>
         <a href="#transformations" class="hover:text-gold-400 transition">Before & After</a>
         <a href="#problem-solver" class="hover:text-gold-400 transition">Solutions</a>
         <a href="#services" class="hover:text-gold-400 transition">Services</a>
         <a href="#bridal" class="hover:text-gold-400 transition">Bridal Studio</a>
         <a href="#gallery" class="hover:text-gold-400 transition">Lookbook</a>
-        <a href="#faq" class="hover:text-gold-400 transition">FAQs</a>
       </nav>
       <a href="#booking" class="classic-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
         Book Appointment
@@ -170,7 +191,7 @@
   </header>
 
   <!-- Hero Section with Interactive Before & After Slider -->
-  <section class="relative z-10 py-16 sm:py-24 border-b border-gold-500/15">
+  <section class="relative z-10 py-14 sm:py-20 border-b border-gold-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-espresso border border-gold-500/35 text-xs text-gold-300">
@@ -217,117 +238,143 @@
     </div>
   </section>
 
+  <!-- HIGH-VISIBILITY ROYAL ANNOUNCEMENT & SPECIAL OFFER SPOTLIGHT -->
+  <section id="announcements" class="relative z-10 pt-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div id="spotlight-announcement-box" class="announcement-glow rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 text-obsidian text-[11px] font-bold uppercase tracking-widest">
+            <span>📢</span><span id="ann-badge">Special Announcement</span>
+          </span>
+          <span id="ann-validity" class="text-xs text-gold-300 border border-gold-500/35 px-3 py-0.5 rounded-full bg-black/40">Limited Period Privilege</span>
+        </div>
+        <h2 id="ann-title" class="font-display text-2xl sm:text-3xl font-bold text-white pt-1">
+          Festive & Wedding Season Mega Makeover Offer
+        </h2>
+        <p id="ann-desc" class="text-stone-200 text-sm sm:text-base leading-relaxed">
+          Book any Bridal Package, Keratin Hair Treatment, or Korean Glass-Skin Facial this week and enjoy Flat 25% OFF + Complimentary Hair Spa!
+        </p>
+      </div>
+      <div class="shrink-0 w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center gap-3">
+        <button id="ann-btn" onclick="claimAnnouncementOffer()" class="classic-btn px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest text-center shadow-xl">
+          Claim Offer Now →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Extra Offer / Announcement Cards -->
+  <section id="custom-sections-wrap" class="hidden relative z-10 pt-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-6"></div>
+  </section>
+
   <!-- Multi Before & After Makeover Showcase -->
-  <section id="transformations" class="relative z-10 py-20 bg-velvet/80 border-b border-gold-500/15 px-4 sm:px-6 lg:px-8">
+  <section id="transformations" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Real Studio Results</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before & After <span class="classic-gold-text">Transformations</span></h2>
+      <p class="text-stone-400 text-sm mt-3">Drag the golden handle on every transformation below to see the real difference.</p>
+    </div>
+    <div id="makeovers-grid" class="grid md:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- Beauty, Hair & Makeup Problem Solver (With Offer Tags & Cut Prices) -->
+  <section id="problem-solver" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Real Studio Results</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before & After <span class="classic-gold-text">Transformations</span></h2>
-        <p class="text-stone-400 text-sm mt-3">Drag the golden handle on every transformation below to see the real difference.</p>
+        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Expert Consultation</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">What Concern Can We <span class="classic-gold-text">Solve Today?</span></h2>
+        <p class="text-stone-400 text-sm mt-3">Select your hair, skin, or bridal makeup concern below to see recommended treatments & live offers.</p>
       </div>
-      <div id="makeovers-grid" class="grid md:grid-cols-3 gap-8"></div>
+      <div id="concerns-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- Beauty, Hair & Makeup Problem Solver -->
-  <section id="problem-solver" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Expert Consultation</div>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">What Concern Can We <span class="classic-gold-text">Solve Today?</span></h2>
-      <p class="text-stone-400 text-sm mt-3">Select your hair, skin, or bridal makeup concern below to see the exact recommended salon treatment.</p>
+  <!-- Full Services & Hair Length Calculator (With Offer Badges & Cut Prices) -->
+  <section id="services" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Transparent Rate Card & Offers</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Salon & Beauty <span class="classic-gold-text">Services</span></h2>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <input id="service-search" type="text" placeholder="Search facial, keratin, makeup, haircut..." class="bg-espresso border border-gold-500/25 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:border-gold-400 w-64" />
+        <select id="service-category" class="bg-espresso border border-gold-500/25 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400">
+          <option value="all">All Categories</option>
+          <option value="offers">🔥 Active Offers Only</option>
+          <option value="Hair">Hair Studio</option>
+          <option value="Skin">Skin & Facials</option>
+          <option value="Makeup">Makeup & Lashes</option>
+          <option value="Grooming">Men's Grooming</option>
+          <option value="Nails">Nails & Spa</option>
+        </select>
+      </div>
     </div>
-    <div id="concerns-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div class="royal-card rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="text-[11px] uppercase tracking-widest text-gold-400">No Hidden Charges</span>
+        <h3 class="font-display text-lg font-bold mt-1">Hair Straightening, Keratin & Botox Price Estimator</h3>
+        <p class="text-xs text-stone-400 mt-1">Select your hair length to check exact package pricing (includes complimentary Hair Spa).</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="hair-length" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
+          <option value="1">Shoulder Length</option>
+          <option value="1.25">Mid-Back Length</option>
+          <option value="1.5">Waist-Long Hair</option>
+        </select>
+        <select id="hair-treatment" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
+          <option value="2999">Permanent Straightening (₹2,999+)</option>
+          <option value="3499">Brazilian Keratin (₹3,499+)</option>
+          <option value="3999">Hair Botox Repair (₹3,999+)</option>
+        </select>
+        <div class="bg-gold-500/15 border border-gold-500/40 rounded-xl px-5 py-2 text-center">
+          <span class="text-[10px] uppercase text-gold-400 block">Your Estimate</span>
+          <span id="calc-price" class="font-display text-xl font-bold text-white">₹2,999</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Custom Extra Sections -->
-  <section id="custom-sections-wrap" class="hidden relative z-10 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-8"></div>
-  </section>
-
-  <!-- Full Services & Hair Length Calculator -->
-  <section id="services" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+  <!-- Royal Bridal Studio (With Offer Badges & Cut Prices) -->
+  <section id="bridal" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Transparent Rate Card</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Salon & Beauty <span class="classic-gold-text">Services</span></h2>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <input id="service-search" type="text" placeholder="Search facial, keratin, makeup, haircut..." class="bg-espresso border border-gold-500/25 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:border-gold-400 w-64" />
-          <select id="service-category" class="bg-espresso border border-gold-500/25 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400">
-            <option value="all">All Categories</option>
-            <option value="Hair">Hair Studio</option>
-            <option value="Skin">Skin & Facials</option>
-            <option value="Makeup">Makeup & Lashes</option>
-            <option value="Grooming">Men's Grooming</option>
-            <option value="Nails">Nails & Spa</option>
-          </select>
-        </div>
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Bridal Atelier</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Royal <span class="classic-gold-text">Bridal Packages</span></h2>
+        <p class="text-stone-400 text-sm mt-3">Slide on each bridal package card to compare Natural vs Final Bridal Makeover look.</p>
       </div>
-
-      <div class="royal-card rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <span class="text-[11px] uppercase tracking-widest text-gold-400">No Hidden Charges</span>
-          <h3 class="font-display text-lg font-bold mt-1">Hair Straightening, Keratin & Botox Price Estimator</h3>
-          <p class="text-xs text-stone-400 mt-1">Select your hair length to check exact package pricing (includes complimentary Hair Spa).</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <select id="hair-length" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
-            <option value="1">Shoulder Length</option>
-            <option value="1.25">Mid-Back Length</option>
-            <option value="1.5">Waist-Long Hair</option>
-          </select>
-          <select id="hair-treatment" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
-            <option value="2999">Permanent Straightening (₹2,999+)</option>
-            <option value="3499">Brazilian Keratin (₹3,499+)</option>
-            <option value="3999">Hair Botox Repair (₹3,999+)</option>
-          </select>
-          <div class="bg-gold-500/15 border border-gold-500/40 rounded-xl px-5 py-2 text-center">
-            <span class="text-[10px] uppercase text-gold-400 block">Your Estimate</span>
-            <span id="calc-price" class="font-display text-xl font-bold text-white">₹2,999</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="bridal-grid" class="grid md:grid-cols-3 gap-8"></div>
     </div>
-  </section>
-
-  <!-- Royal Bridal Studio -->
-  <section id="bridal" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Bridal Atelier</div>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Royal <span class="classic-gold-text">Bridal Packages</span></h2>
-      <p class="text-stone-400 text-sm mt-3">Slide on each bridal package card to compare Natural vs Final Bridal Makeover look.</p>
-    </div>
-    <div id="bridal-grid" class="grid md:grid-cols-3 gap-8"></div>
   </section>
 
   <!-- VIP Membership Cards -->
-  <section class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Privilege Club</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Annual VIP <span class="classic-gold-text">Memberships</span></h2>
-      </div>
-      <div id="memberships-grid" class="grid md:grid-cols-2 gap-8"></div>
+  <section class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Privilege Club</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Annual VIP <span class="classic-gold-text">Memberships</span></h2>
     </div>
+    <div id="memberships-grid" class="grid md:grid-cols-2 gap-8"></div>
   </section>
 
   <!-- Lookbook Before/After Gallery & Video Reels -->
-  <section id="gallery" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Studio Portfolio</div>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before/After <span class="classic-gold-text">Lookbook & Reels</span></h2>
-      <p class="text-stone-400 text-sm mt-2">Every lookbook card is interactive — drag the golden slider to compare.</p>
+  <section id="gallery" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Studio Portfolio</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before/After <span class="classic-gold-text">Lookbook & Reels</span></h2>
+        <p class="text-stone-400 text-sm mt-2">Every lookbook card is interactive — drag the golden slider to compare.</p>
+      </div>
+      <div id="videos-grid" class="grid md:grid-cols-3 gap-6 mb-12"></div>
+      <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
     </div>
-    <div id="videos-grid" class="grid md:grid-cols-3 gap-6 mb-12"></div>
-    <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <!-- Client Reviews & Salon FAQs -->
-  <section id="faq" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
+  <section id="faq" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12">
       <div class="lg:col-span-5 space-y-6">
         <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Client Love</span>
         <h2 class="font-display text-3xl font-bold">Verified <span class="classic-gold-text">Reviews</span></h2>
@@ -349,11 +396,11 @@
         <div>
           <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Zero Waiting Time</span>
           <h2 class="font-display text-3xl font-bold mt-2">Reserve Your <span class="classic-gold-text">VIP Entry Pass</span></h2>
-          <p class="text-stone-400 text-sm mt-3">Lock in your appointment slot & 25% seasonal privilege discount on WhatsApp in 10 seconds.</p>
+          <p class="text-stone-400 text-sm mt-3">Lock in your appointment slot & active seasonal offer on WhatsApp in 10 seconds.</p>
           <form id="vip-form" class="space-y-4 mt-6">
             <input id="cust-name" type="text" required placeholder="Your Full Name" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
             <input id="cust-phone" type="tel" required placeholder="WhatsApp Mobile Number" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
-            <input id="cust-service" type="text" required placeholder="Service or Concern (e.g. Bridal HD, Keratin, Hydra Facial)" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
+            <input id="cust-service" type="text" required placeholder="Service or Offer (e.g. Bridal HD, Keratin, Hydra Facial)" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
             <div class="grid grid-cols-2 gap-3">
               <input id="cust-date" type="date" required class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-4 py-3 text-sm focus:border-gold-400 focus:outline-none" />
               <select id="cust-time" class="w-full bg-obsidian border border-gold-500/25 rounded-xl px-3 py-3 text-sm focus:border-gold-400 focus:outline-none">
@@ -377,7 +424,7 @@
               <p class="text-[10px] uppercase tracking-[0.3em] text-gold-400">Official Privilege Pass</p>
               <h3 id="pass-salon-title" class="font-display text-xl font-bold mt-1">THE BARBER'S BRO</h3>
             </div>
-            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">25% OFF</span>
+            <span id="pass-badge-tag" class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">VIP OFFER</span>
           </div>
           <div class="py-5 space-y-3 text-sm">
             <div class="flex justify-between"><span class="text-stone-400">Guest:</span><span id="pass-name" class="font-semibold">VIP Guest</span></div>
@@ -420,7 +467,6 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Concierge Button -->
   <a id="float-wa" href="https://wa.me/919835000000" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold">
     <span>💬</span><span>Book on WhatsApp</span>
   </a>
@@ -430,6 +476,15 @@
       salonName: "THE BARBER'S BRO",
       tagline: "Classic Unisex Salon & Bridal Atelier",
       offerBanner: "✨ Royal Bridal & Makeover Season: Flat 25% OFF on Bridal Packages, Keratin & Hydra Facials in Muzaffarpur!",
+      announcement: {
+        enabled: true,
+        showPopup: false,
+        badge: "Special Announcement",
+        validity: "Limited Period Privilege",
+        title: "Festive & Wedding Season Mega Makeover Offer",
+        description: "Book any Bridal Package, Keratin Hair Treatment, or Korean Glass-Skin Facial this week and enjoy Flat 25% OFF + Complimentary Hair Spa!",
+        buttonText: "Claim Offer Now →"
+      },
       cityBadge: "Club Road, Mithanpura, Muzaffarpur",
       heroTitle: "Timeless Elegance, Master Craftsmanship",
       heroSubtitle: "Slide across any photo on our website to witness real Before & After Bridal Makeovers, Keratin transformations, and Korean Glass-Skin results.",
@@ -466,37 +521,37 @@
         }
       ],
       concerns: [
-        { problem: "Frizzy, Dry & Damaged Hair", solution: "Brazilian Keratin + Olaplex Bond Repair", price: "₹3,499", desc: "Tames humidity frizz and restores mirror-like shine for up to 5 months." },
-        { problem: "Sun Tan, Dullness & Uneven Skin", solution: "O3+ Bridal Glow / Korean Hydra Facial", price: "₹1,499", desc: "Deep pore vacuum cleansing + Vitamin-C brightening infusion." },
-        { problem: "Sweaty / Oily Skin on Wedding Day", solution: "Silicon Airbrush Waterproof Bridal Makeup", price: "₹14,999", desc: "18-hour tear-proof, sweat-resistant HD finish without cakey layers." },
-        { problem: "Hair Fall, Dandruff & Itchy Scalp", solution: "Anti-Hairfall Ozone & Scalp Detox Spa", price: "₹1,199", desc: "Strengthens weak follicles and clears stubborn scalp buildup." },
-        { problem: "Rough Beard & Patchy Haircut", solution: "Royal Hot-Towel Fade & Beard Sculpting", price: "₹399", desc: "Precision tailoring with soothing eucalyptus steam ritual." },
-        { problem: "Chipped / Short Bridal Nails", solution: "Soft-Gel Bridal Nail Extensions & Art", price: "₹1,199", desc: "Long-lasting natural feel with custom bridal shimmer designs." }
+        { problem: "Frizzy, Dry & Damaged Hair", solution: "Brazilian Keratin + Olaplex Bond Repair", oldPrice: "₹4,999", price: "₹3,499", offerBadge: "FREE HAIR SPA", desc: "Tames humidity frizz and restores mirror-like shine for up to 5 months." },
+        { problem: "Sun Tan, Dullness & Uneven Skin", solution: "O3+ Bridal Glow / Korean Hydra Facial", oldPrice: "₹2,200", price: "₹1,499", offerBadge: "30% OFF", desc: "Deep pore vacuum cleansing + Vitamin-C brightening infusion." },
+        { problem: "Sweaty / Oily Skin on Wedding Day", solution: "Silicon Airbrush Waterproof Bridal Makeup", oldPrice: "₹18,999", price: "₹14,999", offerBadge: "BRIDAL OFFER", desc: "18-hour tear-proof, sweat-resistant HD finish without cakey layers." },
+        { problem: "Hair Fall, Dandruff & Itchy Scalp", solution: "Anti-Hairfall Ozone & Scalp Detox Spa", oldPrice: "₹1,699", price: "₹1,199", offerBadge: "", desc: "Strengthens weak follicles and clears stubborn scalp buildup." },
+        { problem: "Rough Beard & Patchy Haircut", solution: "Royal Hot-Towel Fade & Beard Sculpting", oldPrice: "₹599", price: "₹399", offerBadge: "COMBO DEAL", desc: "Precision tailoring with soothing eucalyptus steam ritual." },
+        { problem: "Chipped / Short Bridal Nails", solution: "Soft-Gel Bridal Nail Extensions & Art", oldPrice: "₹1,699", price: "₹1,199", offerBadge: "", desc: "Long-lasting natural feel with custom bridal shimmer designs." }
       ],
       services: [
-        { name: "Permanent Hair Straightening", category: "Hair", price: "₹2,999", desc: "L'Oréal Xtenso silk-smooth finish with free hair spa." },
-        { name: "Brazilian Keratin Therapy", category: "Hair", price: "₹3,499", desc: "Frizz-free glossy shine lasting up to 5 months." },
-        { name: "O3+ Bridal Glow Facial", category: "Skin", price: "₹1,499", desc: "Instant radiance & deep tan removal facial." },
-        { name: "Korean Glass Skin Hydra Facial", category: "Skin", price: "₹1,999", desc: "7-step hydration therapy for luminous skin." },
-        { name: "Party HD Makeup & Hairstyling", category: "Makeup", price: "₹2,499", desc: "Waterproof MAC/Huda finish with lashes & draping." },
-        { name: "Signature Haircut & Beard Styling", category: "Grooming", price: "₹399", desc: "Precision fade, hot towel ritual & hair wash." },
-        { name: "Gel Nail Extensions & Art", category: "Nails", price: "₹1,199", desc: "Custom bridal & party nail extensions." }
+        { name: "Permanent Hair Straightening", category: "Hair", oldPrice: "₹4,500", price: "₹2,999", offerBadge: "FLAT 33% OFF", desc: "L'Oréal Xtenso silk-smooth finish with free hair spa." },
+        { name: "Brazilian Keratin Therapy", category: "Hair", oldPrice: "₹4,999", price: "₹3,499", offerBadge: "FREE SPA", desc: "Frizz-free glossy shine lasting up to 5 months." },
+        { name: "O3+ Bridal Glow Facial", category: "Skin", oldPrice: "₹2,100", price: "₹1,499", offerBadge: "BESTSELLER", desc: "Instant radiance & deep tan removal facial." },
+        { name: "Korean Glass Skin Hydra Facial", category: "Skin", oldPrice: "₹2,800", price: "₹1,999", offerBadge: "28% OFF", desc: "7-step hydration therapy for luminous skin." },
+        { name: "Party HD Makeup & Hairstyling", category: "Makeup", oldPrice: "₹3,500", price: "₹2,499", offerBadge: "SEASON OFFER", desc: "Waterproof MAC/Huda finish with lashes & draping." },
+        { name: "Signature Haircut & Beard Styling", category: "Grooming", oldPrice: "₹599", price: "₹399", offerBadge: "", desc: "Precision fade, hot towel ritual & hair wash." },
+        { name: "Gel Nail Extensions & Art", category: "Nails", oldPrice: "", price: "₹1,199", offerBadge: "", desc: "Custom bridal & party nail extensions." }
       ],
       bridalPackages: [
         {
-          title: "Engagement & Reception HD", price: "₹7,999", tag: "Popular",
+          title: "Engagement & Reception HD", oldPrice: "₹10,500", price: "₹7,999", tag: "Popular", offerBadge: "SAVE ₹2,500",
           before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80",
           after: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
           features: ["HD Waterproof Makeup", "Hairstyling & Lehenga Draping", "Premium Lashes & Nail Polish"]
         },
         {
-          title: "Royal HD Bridal Studio", price: "₹14,999", tag: "Best Seller",
+          title: "Royal HD Bridal Studio", oldPrice: "₹19,999", price: "₹14,999", tag: "Best Seller", offerBadge: "25% OFF + FREE FACIAL",
           before: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
           after: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
           features: ["MAC / Huda Pro HD Bridal Makeup", "Luxury Floral Bun & Dupatta Setting", "Complimentary Pre-Bridal O3+ Facial"]
         },
         {
-          title: "Signature Airbrush Bride", price: "₹21,999", tag: "Luxury",
+          title: "Signature Airbrush Bride", oldPrice: "₹27,999", price: "₹21,999", tag: "Luxury", offerBadge: "SAVE ₹6,000",
           before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
           after: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
           features: ["Silicon Airbrush Flawless Finish", "Complete Pre-Bridal Body Polishing", "Private Bridal Dressing Suite"]
@@ -574,9 +629,26 @@
     async function initSite() {
       try {
         const res = await fetch('./site-data.json?t=' + Date.now());
-        if (res.ok) SITE_DATA = { ...DEFAULT_DATA, ...(await res.json()) };
+        if (res.ok) {
+          const remote = await res.json();
+          SITE_DATA = {
+            ...DEFAULT_DATA,
+            ...remote,
+            announcement: { ...DEFAULT_DATA.announcement, ...(remote.announcement || {}) }
+          };
+        }
       } catch (e) {}
       renderAll();
+    }
+
+    function closePromoModal() {
+      document.getElementById('promo-modal').classList.add('hidden');
+    }
+
+    function claimAnnouncementOffer() {
+      closePromoModal();
+      const title = (SITE_DATA.announcement && SITE_DATA.announcement.title) || 'Special Salon Offer';
+      selectConcernBooking(title);
     }
 
     function selectConcernBooking(text) {
@@ -586,7 +658,37 @@
     }
 
     function renderAll() {
-      document.getElementById('top-banner').textContent = SITE_DATA.offerBanner;
+      const topBanner = document.getElementById('top-banner');
+      if (SITE_DATA.offerBanner && SITE_DATA.offerBanner.trim()) {
+        topBanner.classList.remove('hidden');
+        topBanner.textContent = SITE_DATA.offerBanner;
+      } else {
+        topBanner.classList.add('hidden');
+      }
+
+      // Spotlight Announcement & Optional Modal
+      const ann = SITE_DATA.announcement || {};
+      const annSection = document.getElementById('announcements');
+      if (ann.enabled !== false && ann.title) {
+        annSection.classList.remove('hidden');
+        document.getElementById('ann-badge').textContent = ann.badge || 'Special Announcement';
+        document.getElementById('ann-validity').textContent = ann.validity || 'Limited Time';
+        document.getElementById('ann-title').textContent = ann.title;
+        document.getElementById('ann-desc').textContent = ann.description || '';
+        document.getElementById('ann-btn').textContent = ann.buttonText || 'Claim Offer Now →';
+      } else {
+        annSection.classList.add('hidden');
+      }
+
+      if (ann.showPopup && ann.title && !sessionStorage.getItem('tbb_popup_seen')) {
+        document.getElementById('modal-badge').textContent = ann.badge || 'Special Announcement';
+        document.getElementById('modal-title').textContent = ann.title;
+        document.getElementById('modal-desc').textContent = ann.description || '';
+        document.getElementById('modal-cta-btn').textContent = ann.buttonText || 'Claim This Offer Now';
+        document.getElementById('promo-modal').classList.remove('hidden');
+        sessionStorage.setItem('tbb_popup_seen', '1');
+      }
+
       document.getElementById('nav-salon-name').textContent = SITE_DATA.salonName;
       document.getElementById('nav-tagline').textContent = SITE_DATA.tagline;
       document.getElementById('pass-salon-title').textContent = SITE_DATA.salonName;
@@ -626,39 +728,53 @@
         </div>
       `).join('');
 
+      // Problem Solver Cards (With Offer Badge & Cut Price)
       document.getElementById('concerns-grid').innerHTML = (SITE_DATA.concerns || []).map(c => `
-        <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
+        <div class="royal-card rounded-2xl p-6 flex flex-col justify-between relative">
           <div>
-            <span class="text-[10px] uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-gold-500/25 px-3 py-1 rounded-full">Concern</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-gold-500/25 px-3 py-1 rounded-full">Concern</span>
+              ${c.offerBadge ? `<span class="text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-obsidian px-2.5 py-0.5 rounded-full">🔥 ${c.offerBadge}</span>` : ''}
+            </div>
             <h3 class="font-display text-lg font-bold mt-3 text-white">${c.problem}</h3>
             <div class="mt-3 pt-3 border-t border-gold-500/15">
-              <p class="text-xs text-stone-400">Recommended Solution:</p>
-              <p class="text-sm font-semibold text-gold-400 mt-0.5">${c.solution} <span class="text-white">(${c.price})</span></p>
+              <p class="text-xs text-stone-400">Recommended Treatment:</p>
+              <p class="text-sm font-semibold text-gold-400 mt-0.5">
+                ${c.solution}
+                <span class="inline-block ml-1">
+                  ${c.oldPrice ? `<span class="line-through text-stone-500 text-xs mr-1">${c.oldPrice}</span>` : ''}
+                  <span class="text-white font-bold">${c.price}</span>
+                </span>
+              </p>
               <p class="text-xs text-stone-400 mt-2 leading-relaxed">${c.desc || ''}</p>
             </div>
           </div>
-          <button onclick="selectConcernBooking('${c.solution.replace(/'/g, "\\'")}')" class="mt-5 text-left text-xs font-bold text-gold-400 hover:underline">
+          <button onclick="selectConcernBooking('${c.solution.replace(/'/g, "\\'")}${c.offerBadge ? ' [' + c.offerBadge + ']' : ''}')" class="mt-5 text-left text-xs font-bold text-gold-400 hover:underline">
             Book This Treatment →
           </button>
         </div>
       `).join('');
 
+      // Custom Extra Announcement / Offer Cards
       const customList = SITE_DATA.customSections || [];
       const customWrap = document.getElementById('custom-sections-wrap');
       if (customList.length > 0) {
         customWrap.classList.remove('hidden');
         document.getElementById('custom-sections-grid').innerHTML = customList.map(sec => `
-          <div class="royal-card rounded-3xl overflow-hidden flex flex-col sm:flex-row">
+          <div class="royal-card rounded-3xl overflow-hidden flex flex-col sm:flex-row border border-gold-500/40">
             ${(sec.beforeImage || sec.image) ? `<div class="sm:w-52 h-56 sm:h-auto">${buildBAWidget(sec.beforeImage || sec.image, sec.image || sec.beforeImage, 'w-full h-full')}</div>` : ''}
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                ${sec.badge ? `<span class="text-[10px] uppercase tracking-widest bg-gold-500 text-obsidian font-bold px-2.5 py-0.5 rounded-full">${sec.badge}</span>` : ''}
-                <h3 class="font-display text-xl font-bold mt-2">${sec.title}</h3>
+                ${sec.badge ? `<span class="text-[10px] uppercase tracking-widest bg-gold-500 text-obsidian font-bold px-2.5 py-0.5 rounded-full">✨ ${sec.badge}</span>` : ''}
+                <h3 class="font-display text-xl font-bold mt-2 text-white">${sec.title}</h3>
                 <p class="text-xs text-stone-300 mt-2 leading-relaxed">${sec.description}</p>
               </div>
-              <div class="mt-4 flex items-center justify-between">
-                <span class="font-display text-lg font-bold text-gold-400">${sec.price || ''}</span>
-                <button onclick="selectConcernBooking('${(sec.title || '').replace(/'/g, "\\'")}')" class="classic-btn px-4 py-2 rounded-full text-xs font-bold">${sec.buttonText || 'Book Now'}</button>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div>
+                  ${sec.oldPrice ? `<span class="line-through text-xs text-stone-500 mr-1.5">${sec.oldPrice}</span>` : ''}
+                  <span class="font-display text-lg font-bold text-gold-400">${sec.price || ''}</span>
+                </div>
+                <button onclick="selectConcernBooking('${(sec.title || '').replace(/'/g, "\\'")}')" class="classic-btn px-4 py-2 rounded-full text-xs font-bold">${sec.buttonText || 'Claim Offer'}</button>
               </div>
             </div>
           </div>
@@ -669,6 +785,7 @@
 
       renderServices();
 
+      // Bridal Packages (With Offer Badges & Cut Price)
       document.getElementById('bridal-grid').innerHTML = (SITE_DATA.bridalPackages || []).map(b => `
         <div class="royal-card rounded-3xl overflow-hidden flex flex-col">
           <div class="h-64">
@@ -676,15 +793,19 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <div class="flex justify-between items-center gap-2">
+              ${b.offerBadge ? `<span class="inline-block mb-2 text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-obsidian px-2.5 py-0.5 rounded-full">🎁 ${b.offerBadge}</span>` : ''}
+              <div class="flex justify-between items-baseline gap-2">
                 <h3 class="font-display text-lg font-bold">${b.title}</h3>
-                <span class="font-display text-xl font-bold text-gold-400">${b.price}</span>
+                <div class="text-right shrink-0">
+                  ${b.oldPrice ? `<span class="line-through text-xs text-stone-500 block">${b.oldPrice}</span>` : ''}
+                  <span class="font-display text-xl font-bold text-gold-400">${b.price}</span>
+                </div>
               </div>
               <ul class="mt-4 space-y-2 text-xs text-stone-300">
                 ${(b.features || []).map(f => `<li>✦ ${f}</li>`).join('')}
               </ul>
             </div>
-            <button onclick="selectConcernBooking('${b.title.replace(/'/g, "\\'")}')" class="mt-6 w-full classic-btn py-3 rounded-xl text-xs font-bold uppercase tracking-wider">Reserve Bridal Date</button>
+            <button onclick="selectConcernBooking('${b.title.replace(/'/g, "\\'")}${b.offerBadge ? ' [' + b.offerBadge + ']' : ''}')" class="mt-6 w-full classic-btn py-3 rounded-xl text-xs font-bold uppercase tracking-wider">Reserve Bridal Date</button>
           </div>
         </div>
       `).join('');
@@ -748,21 +869,29 @@
       const q = document.getElementById('service-search').value.toLowerCase();
       const cat = document.getElementById('service-category').value;
       const filtered = (SITE_DATA.services || []).filter(s => {
-        const matchCat = cat === 'all' || s.category === cat;
-        const matchText = s.name.toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q);
+        const matchCat = cat === 'all' || (cat === 'offers' ? Boolean(s.offerBadge && s.offerBadge.trim()) : s.category === cat);
+        const matchText = s.name.toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q) || (s.offerBadge || '').toLowerCase().includes(q);
         return matchCat && matchText;
       });
       document.getElementById('services-grid').innerHTML = filtered.map(s => `
-        <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
+        <div class="royal-card rounded-2xl p-6 flex flex-col justify-between ${s.offerBadge ? 'border-gold-500/45' : ''}">
           <div>
-            <div class="flex justify-between items-start gap-2">
-              <span class="text-[10px] uppercase tracking-wider text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-full">${s.category}</span>
-              <span class="font-display text-xl font-bold text-white">${s.price}</span>
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] uppercase tracking-wider text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-full">${s.category}</span>
+                ${s.offerBadge ? `<span class="text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-obsidian px-2.5 py-0.5 rounded-full">🔥 ${s.offerBadge}</span>` : ''}
+              </div>
+              <div class="text-right">
+                ${s.oldPrice ? `<span class="line-through text-xs text-stone-500 mr-1">${s.oldPrice}</span>` : ''}
+                <span class="font-display text-xl font-bold text-white">${s.price}</span>
+              </div>
             </div>
             <h3 class="font-display text-lg font-semibold mt-3">${s.name}</h3>
             <p class="text-stone-400 text-xs mt-2 leading-relaxed">${s.desc || ''}</p>
           </div>
-          <button onclick="selectConcernBooking('${s.name.replace(/'/g, "\\'")}')" class="mt-5 text-left text-xs font-bold text-gold-400 hover:underline">Book with 25% OFF →</button>
+          <button onclick="selectConcernBooking('${s.name.replace(/'/g, "\\'")}${s.offerBadge ? ' [' + s.offerBadge + ']' : ''}')" class="mt-5 text-left text-xs font-bold text-gold-400 hover:underline">
+            ${s.offerBadge ? `Claim ${s.offerBadge} →` : 'Book Appointment →'}
+          </button>
         </div>
       `).join('');
     }
@@ -779,7 +908,6 @@
     document.getElementById('hair-length').addEventListener('change', updateCalc);
     document.getElementById('hair-treatment').addEventListener('change', updateCalc);
 
-    // VIP Pass Live Preview + Save Booking for Admin Panel + WhatsApp
     function syncPassPreview() {
       document.getElementById('pass-name').textContent = document.getElementById('cust-name').value || 'VIP Guest';
       document.getElementById('pass-service').textContent = document.getElementById('cust-service').value || 'Bridal / Salon Studio';
@@ -815,14 +943,12 @@
         bookedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
       };
 
-      // Save to Local Storage (visible in Admin Panel)
       try {
         const existing = JSON.parse(localStorage.getItem('tbb_customer_bookings') || '[]');
         existing.unshift(bookingRecord);
         localStorage.setItem('tbb_customer_bookings', JSON.stringify(existing));
       } catch (err) {}
 
-      // Optional Cloud Webhook Sync (if owner sets Formspree / Webhook URL in Admin)
       if (SITE_DATA.bookingWebhookUrl) {
         try {
           fetch(SITE_DATA.bookingWebhookUrl, {
@@ -833,7 +959,7 @@
         } catch (err) {}
       }
 
-      const msg = `Hello ${SITE_DATA.salonName}! I want to confirm my VIP Booking (25% OFF):%0A• Pass ID: ${code}%0A• Name: ${name}%0A• Phone: ${phone}%0A• Service: ${service}%0A• Date & Slot: ${date} at ${timeSlot}${notes ? `%0A• Note: ${notes}` : ''}`;
+      const msg = `Hello ${SITE_DATA.salonName}! I want to confirm my VIP Booking:%0A• Pass ID: ${code}%0A• Name: ${name}%0A• Phone: ${phone}%0A• Service/Offer: ${service}%0A• Date & Slot: ${date} at ${timeSlot}${notes ? `%0A• Note: ${notes}` : ''}`;
       window.open(`https://wa.me/${SITE_DATA.whatsappNumber}?text=${msg}`, '_blank');
     });
 
