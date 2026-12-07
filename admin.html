@@ -6,179 +6,193 @@
   <title>Owner Studio | The Barber's Bro Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-neutral-950 text-gray-100 font-sans min-h-screen">
+<body class="bg-stone-950 text-stone-100 font-sans min-h-screen">
 
-  <!-- PIN Lock Screen -->
+  <!-- PIN Login -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-neutral-900 border border-amber-500/30 rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl">
+    <div class="bg-stone-900 border border-amber-500/35 rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl">
       <div class="w-14 h-14 rounded-full bg-amber-500/15 border border-amber-400 text-amber-400 flex items-center justify-center mx-auto font-bold text-xl">BB</div>
-      <h1 class="text-xl font-bold mt-4 text-amber-400">Owner Studio Login</h1>
-      <p class="text-xs text-gray-400 mt-1">Enter your secret PIN to manage The Barber's Bro website</p>
-      <input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN (Default: 90036)" class="mt-6 w-full bg-black border border-white/15 rounded-xl px-4 py-3 text-center text-lg tracking-widest focus:border-amber-400 focus:outline-none" />
-      <button onclick="checkPin()" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-black font-bold py-3 rounded-xl transition">
-        Unlock Studio
-      </button>
-      <p id="pin-error" class="text-red-400 text-xs mt-3 hidden">Wrong PIN. Try again.</p>
+      <h1 class="text-xl font-bold mt-4 text-amber-400">Owner Master Studio</h1>
+      <p class="text-xs text-stone-400 mt-1">Enter your secret PIN to access the control panel</p>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="Enter Secret PIN" onkeydown="if(event.key==='Enter') checkPin()" class="mt-6 w-full bg-black border border-white/15 rounded-xl px-4 py-3 text-center text-lg tracking-widest focus:border-amber-400 focus:outline-none" />
+      <button onclick="checkPin()" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-black font-bold py-3 rounded-xl transition">Unlock Studio</button>
+      <p id="pin-error" class="text-red-400 text-xs mt-3 hidden">Incorrect PIN. Please try again.</p>
     </div>
   </div>
 
-  <!-- Main Admin Dashboard -->
-  <div id="admin-panel" class="hidden max-w-5xl mx-auto p-4 sm:p-8 space-y-8 pb-24">
-    <!-- Top Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-neutral-900 border border-amber-500/30 p-5 rounded-2xl sticky top-3 z-40 shadow-xl">
+  <!-- Master Admin Dashboard -->
+  <div id="admin-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-6 pb-28">
+    <!-- Sticky Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-stone-900 border border-amber-500/40 p-5 rounded-2xl sticky top-3 z-40 shadow-2xl">
       <div>
-        <h1 class="text-lg sm:text-xl font-bold text-amber-400">The Barber's Bro — Owner Control Panel</h1>
-        <p class="text-xs text-gray-400">Edit address, prices, photos & videos easily from mobile or PC</p>
+        <h1 class="text-lg sm:text-xl font-bold text-amber-400">The Barber's Bro — Master Control Panel</h1>
+        <p class="text-xs text-stone-400">Edit text, address, prices, bridal packages, photos, videos & add custom sections</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="publishToGitHub()" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
-          🚀 1-Click Publish Live
-        </button>
-        <button onclick="downloadJson()" class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
-          ⬇️ Download site-data.json
-        </button>
+        <button onclick="publishToGitHub()" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">🚀 1-Click Publish Live</button>
+        <button onclick="downloadJson()" class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">⬇️ Download site-data.json</button>
       </div>
     </div>
 
-    <!-- One-Time Cloud & GitHub Setup -->
-    <details class="bg-neutral-900 border border-white/10 rounded-2xl p-5">
-      <summary class="cursor-pointer font-semibold text-amber-400 text-sm">
-        ⚙️ Setup Phone Gallery Upload (Cloudinary) & 1-Click Live Publish (GitHub) — Tap Here
-      </summary>
+    <!-- Cloudinary & GitHub Setup -->
+    <details class="bg-stone-900 border border-white/10 rounded-2xl p-5">
+      <summary class="cursor-pointer font-semibold text-amber-400 text-sm">⚙️ Cloud Gallery Upload (Cloudinary) & 1-Click Publish (GitHub) Settings</summary>
       <div class="grid sm:grid-cols-2 gap-4 mt-4 text-xs">
         <div class="space-y-2 bg-black/50 p-4 rounded-xl border border-white/10">
-          <p class="font-bold text-white">1. Phone Gallery Photo/Video Upload (Free Cloudinary)</p>
-          <input id="cfg-cloud-name" type="text" placeholder="Cloudinary Cloud Name (e.g. dxyz123)" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
-          <input id="cfg-upload-preset" type="text" placeholder="Unsigned Upload Preset (e.g. salon_preset)" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <p class="font-bold text-white">1. Cloudinary Phone Gallery Upload</p>
+          <input id="cfg-cloud-name" type="text" placeholder="Cloud Name (e.g. dxyz123)" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input id="cfg-upload-preset" type="text" placeholder="Unsigned Upload Preset (e.g. ml_default)" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
         </div>
         <div class="space-y-2 bg-black/50 p-4 rounded-xl border border-white/10">
-          <p class="font-bold text-white">2. Auto-Publish to Website (GitHub Token)</p>
-          <input id="cfg-gh-repo" type="text" placeholder="username/the-barbers-bro" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
-          <input id="cfg-gh-token" type="password" placeholder="GitHub Personal Access Token (ghp_...)" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
+          <p class="font-bold text-white">2. GitHub Auto-Publish</p>
+          <input id="cfg-gh-repo" type="text" placeholder="username/the-barbers-bro" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input id="cfg-gh-token" type="password" placeholder="GitHub Token (ghp_...)" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
         </div>
-        <div class="sm:col-span-2 flex items-center justify-between">
-          <input id="cfg-new-pin" type="text" placeholder="Change Owner PIN (Current: 90036)" class="bg-neutral-900 border border-white/15 rounded-lg px-3 py-2 w-60" />
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2">
+          <input id="cfg-new-pin" type="password" inputmode="numeric" placeholder="Set New Owner PIN" class="bg-stone-900 border border-white/15 rounded-lg px-3 py-2 w-64" />
           <button onclick="saveSettings()" class="bg-amber-500 text-black font-bold px-5 py-2 rounded-lg">Save Settings</button>
         </div>
       </div>
     </details>
 
-    <!-- 1. Business Details & Address -->
-    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
-      <h2 class="text-base font-bold text-amber-400">1. Salon Address, Phone & Offer Banner</h2>
-      <div class="grid sm:grid-cols-2 gap-4 text-sm">
-        <div>
-          <label class="text-xs text-gray-400">Salon Name</label>
-          <input id="f-salonName" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Area Badge (Hero & VIP Pass)</label>
-          <input id="f-cityBadge" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="text-xs text-gray-400">Full Salon Address</label>
-          <input id="f-address" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Display Phone Number</label>
-          <input id="f-phone" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">WhatsApp Number (with 91, no +)</label>
-          <input id="f-whatsappNumber" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Opening Hours</label>
-          <input id="f-hours" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Google Maps Link</label>
-          <input id="f-mapLink" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="text-xs text-gray-400">Top Offer Banner Text</label>
-          <input id="f-offerBanner" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5" />
-        </div>
+    <!-- 1. Branding, Hero Text, Address & Contact -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-bold text-amber-400">1. Branding, Hero Headlines, Address & Contact Details</h2>
+      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+        <div><label class="text-stone-400">Salon Name</label><input id="f-salonName" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">Tagline</label><input id="f-tagline" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">Hero Main Headline</label><input id="f-heroTitle" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">Area / Location Badge</label><input id="f-cityBadge" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div class="sm:col-span-2"><label class="text-stone-400">Hero Subtitle Description</label><input id="f-heroSubtitle" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div class="sm:col-span-2"><label class="text-stone-400">Top Offer Banner Text</label><input id="f-offerBanner" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div class="sm:col-span-2"><label class="text-stone-400">Full Salon Address</label><input id="f-address" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">Display Phone Number</label><input id="f-phone" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">WhatsApp Number (91xxxxxxxxxx)</label><input id="f-whatsappNumber" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">Opening Timings</label><input id="f-hours" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div><label class="text-stone-400">Google Maps Link</label><input id="f-mapLink" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
+        <div class="sm:col-span-2"><label class="text-stone-400">Footer About Text</label><input id="f-aboutText" type="text" class="mt-1 w-full bg-black border border-white/15 rounded-xl px-3 py-2.5 text-sm" /></div>
       </div>
     </section>
 
-    <!-- 2. Main Hero & Before/After Photos -->
-    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
-      <h2 class="text-base font-bold text-amber-400">2. Main Hero Photo & Before/After Slider Photos</h2>
+    <!-- 2. Custom Extra Sections Builder -->
+    <section class="bg-stone-900 border border-amber-500/35 rounded-2xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-amber-400">2. Add Custom Extra Sections / Offers / Announcements</h2>
+          <p class="text-xs text-stone-400">Website mein alag se koi naya combo offer, home service, ya special announcement card jodein</p>
+        </div>
+        <button onclick="addCustomSection()" class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs">➕ Add Custom Card / Section</button>
+      </div>
+      <div id="admin-custom-list" class="space-y-4"></div>
+    </section>
+
+    <!-- 3. Hero & Before/After Photos -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-bold text-amber-400">3. Hero Photo & Before/After Makeover Photos</h2>
       <div class="grid sm:grid-cols-3 gap-4 text-xs">
         <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
-          <p class="font-semibold text-white">Hero Main Photo</p>
-          <img id="prev-heroImage" class="w-full h-36 object-cover rounded-lg bg-neutral-800" />
-          <input id="f-heroImage" type="text" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
-          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">
-            ➕ Upload from Phone Gallery
-            <input type="file" accept="image/*" class="hidden" onchange="uploadMedia(this, 'f-heroImage', 'prev-heroImage', 'image')" />
-          </label>
+          <p class="font-bold">Hero Main Photo</p>
+          <img id="prev-heroImage" class="w-full h-36 object-cover rounded-lg bg-stone-800" />
+          <input id="f-heroImage" type="text" class="w-full bg-stone-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">➕ Upload Photo<input type="file" accept="image/*" class="hidden" onchange="uploadSingle(this, 'f-heroImage', 'prev-heroImage')" /></label>
         </div>
-
         <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
-          <p class="font-semibold text-white">Before Makeover Photo</p>
-          <img id="prev-beforeImage" class="w-full h-36 object-cover rounded-lg bg-neutral-800" />
-          <input id="f-beforeImage" type="text" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
-          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">
-            ➕ Upload from Phone Gallery
-            <input type="file" accept="image/*" class="hidden" onchange="uploadMedia(this, 'f-beforeImage', 'prev-beforeImage', 'image')" />
-          </label>
+          <p class="font-bold">Before Makeover Photo</p>
+          <img id="prev-beforeImage" class="w-full h-36 object-cover rounded-lg bg-stone-800" />
+          <input id="f-beforeImage" type="text" class="w-full bg-stone-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">➕ Upload Photo<input type="file" accept="image/*" class="hidden" onchange="uploadSingle(this, 'f-beforeImage', 'prev-beforeImage')" /></label>
         </div>
-
         <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2">
-          <p class="font-semibold text-white">After Makeover Photo</p>
-          <img id="prev-afterImage" class="w-full h-36 object-cover rounded-lg bg-neutral-800" />
-          <input id="f-afterImage" type="text" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
-          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">
-            ➕ Upload from Phone Gallery
-            <input type="file" accept="image/*" class="hidden" onchange="uploadMedia(this, 'f-afterImage', 'prev-afterImage', 'image')" />
-          </label>
+          <p class="font-bold">After Makeover Photo</p>
+          <img id="prev-afterImage" class="w-full h-36 object-cover rounded-lg bg-stone-800" />
+          <input id="f-afterImage" type="text" class="w-full bg-stone-900 border border-white/15 rounded-lg px-2.5 py-1.5" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">➕ Upload Photo<input type="file" accept="image/*" class="hidden" onchange="uploadSingle(this, 'f-afterImage', 'prev-afterImage')" /></label>
         </div>
       </div>
     </section>
 
-    <!-- 3. Lookbook Photos (Add / Remove) -->
-    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-amber-400">3. Salon Lookbook Photos (Add or Remove)</h2>
-        <label class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
-          ➕ Add New Photo from Gallery
-          <input type="file" accept="image/*" class="hidden" onchange="addGalleryPhoto(this)" />
-        </label>
+    <!-- 4. Salon Lookbook Photos & Transformation Videos -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-6">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-amber-400">4. Lookbook Photos (Add or Remove)</h2>
+          <label class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">➕ Add Photo from Gallery<input type="file" accept="image/*" class="hidden" onchange="addGalleryPhoto(this)" /></label>
+        </div>
+        <div id="admin-photos-list" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
       </div>
-      <div id="admin-photos-list" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+      <div class="pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-amber-400">5. Makeover Reels & Videos (Add or Remove)</h2>
+          <label class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">➕ Add Video from Gallery<input type="file" accept="video/*" class="hidden" onchange="addGalleryVideo(this)" /></label>
+        </div>
+        <div id="admin-videos-list" class="grid sm:grid-cols-3 gap-4"></div>
+      </div>
     </section>
 
-    <!-- 4. Transformation Videos (Add / Remove) -->
-    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-amber-400">4. Transformation Reels / Videos (Add or Remove)</h2>
-        <label class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">
-          ➕ Add New Video from Gallery
-          <input type="file" accept="video/*" class="hidden" onchange="addGalleryVideo(this)" />
-        </label>
-      </div>
-      <div id="admin-videos-list" class="grid sm:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- 5. Services & Rate Card (Add / Edit / Remove) -->
-    <section class="bg-neutral-900 border border-white/10 rounded-2xl p-6 space-y-4">
+    <!-- 6. Beauty & Hair Problem-Solver Cards -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-amber-400">5. Services & Prices (Add, Edit or Remove)</h2>
-        <button onclick="addService()" class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs">
-          ➕ Add New Service
-        </button>
+        <h2 class="text-base font-bold text-amber-400">6. Skin, Hair & Makeup Problem-Solver Cards</h2>
+        <button onclick="DATA.concerns.unshift({problem:'New Hair/Skin Problem',solution:'Recommended Treatment',price:'₹999',desc:'Details'}); renderAllAdmin();" class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs">➕ Add Problem Card</button>
+      </div>
+      <div id="admin-concerns-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 7. Services & Rate Card -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-amber-400">7. Services & Prices (Add, Edit or Remove)</h2>
+        <button onclick="DATA.services.unshift({name:'New Service',category:'Hair',price:'₹999',desc:'Service details'}); renderAllAdmin();" class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs">➕ Add Service</button>
       </div>
       <div id="admin-services-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 8. Royal Bridal Packages -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-amber-400">8. Royal Bridal Packages (Add, Edit or Remove)</h2>
+        <button onclick="DATA.bridalPackages.unshift({title:'New Bridal Package',price:'₹11,999',tag:'New',image:'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80',features:['HD Makeup','Hairstyling']}); renderAllAdmin();" class="bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs">➕ Add Bridal Package</button>
+      </div>
+      <div id="admin-bridal-list" class="grid md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 9. VIP Memberships, Reviews & FAQs -->
+    <section class="bg-stone-900 border border-white/10 rounded-2xl p-6 space-y-6">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-amber-400">9. VIP Membership Cards</h2>
+          <button onclick="DATA.memberships.push({name:'New VIP Card',price:'₹2,499 / Year',badge:'Special',perks:['30% OFF All Services']}); renderAllAdmin();" class="bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-xs">➕ Add Card</button>
+        </div>
+        <div id="admin-memberships-list" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-amber-400">10. Client Reviews</h2>
+          <button onclick="DATA.reviews.unshift({client:'Happy Client',service:'Bridal / Hair',text:'Amazing experience!'}); renderAllAdmin();" class="bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-xs">➕ Add Review</button>
+        </div>
+        <div id="admin-reviews-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-amber-400">11. Salon & Bridal FAQs</h2>
+          <button onclick="DATA.faqs.unshift({q:'New Question?',a:'Clear answer here.'}); renderAllAdmin();" class="bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-xs">➕ Add FAQ</button>
+        </div>
+        <div id="admin-faqs-list" class="space-y-2"></div>
+      </div>
     </section>
   </div>
 
   <script>
     let DATA = {
       salonName: "THE BARBER'S BRO",
-      offerBanner: "✨ Festive & Bridal Season Offer: Flat 25% OFF on Bridal Makeup & Hair Straightening Packages in Muzaffarpur!",
-      cityBadge: "Mithanpura / Club Road, Muzaffarpur",
+      tagline: "Classic Unisex Salon & Bridal Atelier",
+      offerBanner: "✨ Royal Bridal & Makeover Season: Flat 25% OFF on Bridal Packages, Keratin & Hydra Facials in Muzaffarpur!",
+      cityBadge: "Club Road, Mithanpura, Muzaffarpur",
+      heroTitle: "Timeless Elegance, Master Craftsmanship",
+      heroSubtitle: "From bespoke HD & Airbrush Bridal Makeovers to restorative Keratin therapies and Korean Glass-Skin facials — crafted for your finest moments.",
+      aboutText: "Muzaffarpur's classic luxury unisex salon & royal bridal studio — blending international hair & skin science with timeless hospitality.",
       address: "Club Road, Near Mithanpura Chowk, Muzaffarpur, Bihar 842002",
       hours: "Open Daily: 10:00 AM – 9:00 PM",
       phone: "+91 98350 00000",
@@ -187,28 +201,29 @@
       heroImage: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
       beforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
       afterImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+      concerns: [
+        { problem: "Frizzy, Dry & Damaged Hair", solution: "Brazilian Keratin + Olaplex Bond Repair", price: "₹3,499", desc: "Tames humidity frizz and restores mirror-like shine." },
+        { problem: "Sun Tan, Dullness & Uneven Skin", solution: "O3+ Bridal Glow / Korean Hydra Facial", price: "₹1,499", desc: "Deep pore cleansing + Vitamin-C brightening." }
+      ],
       services: [
         { name: "Permanent Hair Straightening", category: "Hair", price: "₹2,999", desc: "L'Oréal Xtenso silk-smooth finish with free hair spa." },
         { name: "Brazilian Keratin Therapy", category: "Hair", price: "₹3,499", desc: "Frizz-free glossy shine lasting up to 5 months." },
         { name: "O3+ Bridal Glow Facial", category: "Skin", price: "₹1,499", desc: "Instant radiance & deep tan removal facial." }
       ],
       bridalPackages: [
-        {
-          title: "Engagement & Party HD", price: "₹7,999", tag: "Popular",
-          image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
-          features: ["HD Waterproof Makeup", "Hairstyling & Draping", "Premium Lashes & Nails"]
-        },
-        {
-          title: "Royal HD Bridal Studio", price: "₹14,999", tag: "Best Seller",
-          image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
-          features: ["MAC / Huda Pro HD Bridal Makeup", "Luxury Hair Bun & Dupatta Setting", "Complimentary Pre-Bridal Facial"]
-        },
-        {
-          title: "Signature Airbrush Bride", price: "₹21,999", tag: "Luxury",
-          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
-          features: ["Silicon Airbrush Flawless Finish", "Complete Pre-Bridal Body Polishing", "Private Bridal Lounge Access"]
-        }
+        { title: "Engagement & Reception HD", price: "₹7,999", tag: "Popular", image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80", features: ["HD Waterproof Makeup", "Hairstyling & Draping"] },
+        { title: "Royal HD Bridal Studio", price: "₹14,999", tag: "Best Seller", image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80", features: ["MAC / Huda Pro HD Makeup", "Pre-Bridal O3+ Facial"] }
       ],
+      memberships: [
+        { name: "Gold Privilege Card", price: "₹1,999 / Year", badge: "Save ₹8,000+", perks: ["Flat 30% OFF on All Salon Services", "2 Complimentary Hair Spas"] }
+      ],
+      reviews: [
+        { client: "Ananya Singh", service: "Royal HD Bridal Makeup", text: "My bridal makeup stayed flawless till 5 AM without looking cakey." }
+      ],
+      faqs: [
+        { q: "Will HD or Airbrush bridal makeup look cakey?", a: "Never. We custom-match international undertones so your skin looks naturally radiant." }
+      ],
+      customSections: [],
       photos: [
         "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80",
         "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"
@@ -219,23 +234,18 @@
     };
 
     function checkPin() {
-      const savedPin = localStorage.getItem('tbb_owner_pin') || '90036';
-      const entered = document.getElementById('pin-input').value.trim();
-      if (entered === savedPin) {
+      const savedPin = localStorage.getItem('tbb_owner_pin_v2') || '5353';
+      if (document.getElementById('pin-input').value.trim() === savedPin) {
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('admin-panel').classList.remove('hidden');
-        loadSettings();
-        loadCurrentData();
+        document.getElementById('cfg-cloud-name').value = localStorage.getItem('tbb_cloud_name') || '';
+        document.getElementById('cfg-upload-preset').value = localStorage.getItem('tbb_upload_preset') || '';
+        document.getElementById('cfg-gh-repo').value = localStorage.getItem('tbb_gh_repo') || '';
+        document.getElementById('cfg-gh-token').value = localStorage.getItem('tbb_gh_token') || '';
+        loadData();
       } else {
         document.getElementById('pin-error').classList.remove('hidden');
       }
-    }
-
-    function loadSettings() {
-      document.getElementById('cfg-cloud-name').value = localStorage.getItem('tbb_cloud_name') || '';
-      document.getElementById('cfg-upload-preset').value = localStorage.getItem('tbb_upload_preset') || '';
-      document.getElementById('cfg-gh-repo').value = localStorage.getItem('tbb_gh_repo') || '';
-      document.getElementById('cfg-gh-token').value = localStorage.getItem('tbb_gh_token') || '';
     }
 
     function saveSettings() {
@@ -243,158 +253,215 @@
       localStorage.setItem('tbb_upload_preset', document.getElementById('cfg-upload-preset').value.trim());
       localStorage.setItem('tbb_gh_repo', document.getElementById('cfg-gh-repo').value.trim());
       localStorage.setItem('tbb_gh_token', document.getElementById('cfg-gh-token').value.trim());
-      const newPin = document.getElementById('cfg-new-pin').value.trim();
-      if (newPin) localStorage.setItem('tbb_owner_pin', newPin);
-      alert('✅ Settings Saved Successfully!');
+      const np = document.getElementById('cfg-new-pin').value.trim();
+      if (np) localStorage.setItem('tbb_owner_pin_v2', np);
+      alert('Settings Saved!');
     }
 
-    async function loadCurrentData() {
+    async function loadData() {
       try {
         const res = await fetch('./site-data.json?t=' + Date.now());
-        if (res.ok) DATA = { ...DATA, ...(await res.json()) };
+        if (res.ok) {
+          const remote = await res.json();
+          DATA = { ...DATA, ...remote };
+        }
       } catch (e) {}
-      populateForm();
-    }
-
-    function populateForm() {
-      ['salonName', 'cityBadge', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'offerBanner', 'heroImage', 'beforeImage', 'afterImage'].forEach(k => {
+      ['salonName', 'tagline', 'heroTitle', 'cityBadge', 'heroSubtitle', 'offerBanner', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'aboutText', 'heroImage', 'beforeImage', 'afterImage'].forEach(k => {
         const el = document.getElementById('f-' + k);
         if (el) el.value = DATA[k] || '';
       });
       document.getElementById('prev-heroImage').src = DATA.heroImage;
       document.getElementById('prev-beforeImage').src = DATA.beforeImage;
       document.getElementById('prev-afterImage').src = DATA.afterImage;
-      renderAdminPhotos();
-      renderAdminVideos();
-      renderAdminServices();
+      renderAllAdmin();
     }
 
-    function renderAdminPhotos() {
-      const box = document.getElementById('admin-photos-list');
-      box.innerHTML = (DATA.photos || []).map((url, idx) => `
+    function renderAllAdmin() {
+      document.getElementById('admin-custom-list').innerHTML = (DATA.customSections || []).map((sec, i) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-4 rounded-xl border border-amber-500/25 text-xs items-center">
+          <input type="text" value="${sec.title || ''}" onchange="DATA.customSections[${i}].title=this.value" placeholder="Section Title" class="sm:col-span-3 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${sec.badge || ''}" onchange="DATA.customSections[${i}].badge=this.value" placeholder="Badge (e.g. Limited Offer)" class="sm:col-span-2 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${sec.price || ''}" onchange="DATA.customSections[${i}].price=this.value" placeholder="Price" class="sm:col-span-2 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${sec.description || ''}" onchange="DATA.customSections[${i}].description=this.value" placeholder="Description" class="sm:col-span-3 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <label class="sm:col-span-1 text-center bg-amber-500 text-black font-bold py-2 rounded-lg cursor-pointer">📷<input type="file" accept="image/*" class="hidden" onchange="uploadCustomImg(this, ${i})" /></label>
+          <button onclick="DATA.customSections.splice(${i},1); renderAllAdmin();" class="sm:col-span-1 bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-photos-list').innerHTML = (DATA.photos || []).map((url, i) => `
         <div class="bg-black/60 p-3 rounded-xl border border-white/10 space-y-2">
           <img src="${url}" class="w-full h-32 object-cover rounded-lg" />
-          <button onclick="removePhoto(${idx})" class="w-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded-lg">
-            🗑️ Remove Photo
-          </button>
+          <button onclick="DATA.photos.splice(${i},1); renderAllAdmin();" class="w-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded-lg">🗑️ Remove</button>
         </div>
       `).join('');
-    }
 
-    function removePhoto(idx) {
-      DATA.photos.splice(idx, 1);
-      renderAdminPhotos();
-    }
-
-    function renderAdminVideos() {
-      const box = document.getElementById('admin-videos-list');
-      box.innerHTML = (DATA.videos || []).map((v, idx) => `
+      document.getElementById('admin-videos-list').innerHTML = (DATA.videos || []).map((v, i) => `
         <div class="bg-black/60 p-3 rounded-xl border border-white/10 space-y-2">
           <video src="${v.url}" class="w-full h-44 object-cover rounded-lg bg-black" controls muted></video>
-          <input type="text" value="${v.title || ''}" onchange="DATA.videos[${idx}].title = this.value" placeholder="Video Title" class="w-full bg-neutral-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs" />
-          <button onclick="removeVideo(${idx})" class="w-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded-lg">
-            🗑️ Remove Video
-          </button>
+          <input type="text" value="${v.title || ''}" onchange="DATA.videos[${i}].title=this.value" class="w-full bg-stone-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs" />
+          <button onclick="DATA.videos.splice(${i},1); renderAllAdmin();" class="w-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded-lg">🗑️ Remove</button>
         </div>
       `).join('');
-    }
 
-    function removeVideo(idx) {
-      DATA.videos.splice(idx, 1);
-      renderAdminVideos();
-    }
+      document.getElementById('admin-concerns-list').innerHTML = (DATA.concerns || []).map((c, i) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-3 rounded-xl border border-white/10 text-xs">
+          <input type="text" value="${c.problem}" onchange="DATA.concerns[${i}].problem=this.value" placeholder="Problem" class="sm:col-span-3 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${c.solution}" onchange="DATA.concerns[${i}].solution=this.value" placeholder="Treatment Solution" class="sm:col-span-4 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${c.price}" onchange="DATA.concerns[${i}].price=this.value" placeholder="Price" class="sm:col-span-2 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${c.desc || ''}" onchange="DATA.concerns[${i}].desc=this.value" placeholder="Short Benefit" class="sm:col-span-2 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <button onclick="DATA.concerns.splice(${i},1); renderAllAdmin();" class="sm:col-span-1 bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
+        </div>
+      `).join('');
 
-    function renderAdminServices() {
-      const box = document.getElementById('admin-services-list');
-      box.innerHTML = (DATA.services || []).map((s, idx) => `
-        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-3 rounded-xl border border-white/10 items-center text-xs">
-          <input type="text" value="${s.name}" onchange="DATA.services[${idx}].name = this.value" placeholder="Service Name" class="sm:col-span-4 bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
-          <select onchange="DATA.services[${idx}].category = this.value" class="sm:col-span-2 bg-neutral-900 border border-white/15 rounded-lg px-2 py-2">
-            ${['Hair', 'Skin', 'Grooming', 'Nails'].map(c => `<option ${s.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+      document.getElementById('admin-services-list').innerHTML = (DATA.services || []).map((s, i) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-3 rounded-xl border border-white/10 text-xs">
+          <input type="text" value="${s.name}" onchange="DATA.services[${i}].name=this.value" class="sm:col-span-4 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <select onchange="DATA.services[${i}].category=this.value" class="sm:col-span-2 bg-stone-900 border border-white/15 rounded-lg px-2 py-2">
+            ${['Hair', 'Skin', 'Makeup', 'Grooming', 'Nails'].map(cat => `<option ${s.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
           </select>
-          <input type="text" value="${s.price}" onchange="DATA.services[${idx}].price = this.value" placeholder="₹999" class="sm:col-span-2 bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
-          <input type="text" value="${s.desc || ''}" onchange="DATA.services[${idx}].desc = this.value" placeholder="Short description" class="sm:col-span-3 bg-neutral-900 border border-white/15 rounded-lg px-3 py-2" />
-          <button onclick="DATA.services.splice(${idx}, 1); renderAdminServices();" class="sm:col-span-1 bg-red-600/80 hover:bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
+          <input type="text" value="${s.price}" onchange="DATA.services[${i}].price=this.value" class="sm:col-span-2 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${s.desc || ''}" onchange="DATA.services[${i}].desc=this.value" class="sm:col-span-3 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <button onclick="DATA.services.splice(${i},1); renderAllAdmin();" class="sm:col-span-1 bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-bridal-list').innerHTML = (DATA.bridalPackages || []).map((b, i) => `
+        <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2 text-xs">
+          <img src="${b.image}" class="w-full h-32 object-cover rounded-lg" />
+          <label class="block text-center bg-amber-500 text-black font-bold py-1.5 rounded-lg cursor-pointer">➕ Change Package Photo<input type="file" accept="image/*" class="hidden" onchange="uploadBridalImg(this, ${i})" /></label>
+          <input type="text" value="${b.title}" onchange="DATA.bridalPackages[${i}].title=this.value" placeholder="Package Title" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${b.price}" onchange="DATA.bridalPackages[${i}].price=this.value" placeholder="Price" class="bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+            <input type="text" value="${b.tag || ''}" onchange="DATA.bridalPackages[${i}].tag=this.value" placeholder="Tag" class="bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          </div>
+          <textarea rows="2" onchange="DATA.bridalPackages[${i}].features=this.value.split(',').map(x=>x.trim()).filter(Boolean)" placeholder="Features separated by comma" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2">${(b.features || []).join(', ')}</textarea>
+          <button onclick="DATA.bridalPackages.splice(${i},1); renderAllAdmin();" class="w-full bg-red-600/80 text-white font-bold py-1.5 rounded-lg">🗑️ Remove Package</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-memberships-list').innerHTML = (DATA.memberships || []).map((m, i) => `
+        <div class="bg-black/60 p-4 rounded-xl border border-white/10 space-y-2 text-xs">
+          <input type="text" value="${m.name}" onchange="DATA.memberships[${i}].name=this.value" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${m.price}" onchange="DATA.memberships[${i}].price=this.value" class="bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+            <input type="text" value="${m.badge}" onchange="DATA.memberships[${i}].badge=this.value" class="bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          </div>
+          <textarea rows="2" onchange="DATA.memberships[${i}].perks=this.value.split(',').map(x=>x.trim()).filter(Boolean)" class="w-full bg-stone-900 border border-white/15 rounded-lg px-3 py-2">${(m.perks || []).join(', ')}</textarea>
+          <button onclick="DATA.memberships.splice(${i},1); renderAllAdmin();" class="w-full bg-red-600/80 text-white font-bold py-1.5 rounded-lg">🗑️ Remove Card</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-reviews-list').innerHTML = (DATA.reviews || []).map((r, i) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-3 rounded-xl border border-white/10 text-xs">
+          <input type="text" value="${r.client}" onchange="DATA.reviews[${i}].client=this.value" class="sm:col-span-3 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${r.service}" onchange="DATA.reviews[${i}].service=this.value" class="sm:col-span-3 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${r.text}" onchange="DATA.reviews[${i}].text=this.value" class="sm:col-span-5 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <button onclick="DATA.reviews.splice(${i},1); renderAllAdmin();" class="sm:col-span-1 bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-faqs-list').innerHTML = (DATA.faqs || []).map((f, i) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-black/60 p-3 rounded-xl border border-white/10 text-xs">
+          <input type="text" value="${f.q}" onchange="DATA.faqs[${i}].q=this.value" class="sm:col-span-5 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <input type="text" value="${f.a}" onchange="DATA.faqs[${i}].a=this.value" class="sm:col-span-6 bg-stone-900 border border-white/15 rounded-lg px-3 py-2" />
+          <button onclick="DATA.faqs.splice(${i},1); renderAllAdmin();" class="sm:col-span-1 bg-red-600 text-white font-bold py-2 rounded-lg">🗑️</button>
         </div>
       `).join('');
     }
 
-    function addService() {
-      DATA.services.unshift({ name: "New Salon Service", category: "Hair", price: "₹999", desc: "Luxury treatment" });
-      renderAdminServices();
+    function addCustomSection() {
+      DATA.customSections = DATA.customSections || [];
+      DATA.customSections.unshift({
+        title: "Special Festive Combo Offer",
+        badge: "Limited Time",
+        price: "₹1,999",
+        description: "Hair Spa + O3+ Facial + Haircut at special price.",
+        buttonText: "Claim Offer",
+        image: ""
+      });
+      renderAllAdmin();
     }
 
     async function cloudinaryUpload(file, resourceType) {
       const cloud = localStorage.getItem('tbb_cloud_name');
       const preset = localStorage.getItem('tbb_upload_preset');
       if (!cloud || !preset) {
-        alert('⚠️ Pehle upar "Setup Phone Gallery Upload" mein apna Cloudinary Cloud Name aur Unsigned Preset save karein!');
+        alert('Pehle upar Settings mein apna Cloudinary Cloud Name aur Unsigned Upload Preset save karein!');
         return null;
       }
       const fd = new FormData();
       fd.append('file', file);
       fd.append('upload_preset', preset);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/${resourceType}/upload`, { method: 'POST', body: fd });
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/${resourceType}/upload`, {
+        method: 'POST',
+        body: fd
+      });
       const json = await res.json();
-      if (!json.secure_url) throw new Error('Upload failed');
+      if (!json.secure_url) {
+        throw new Error('Upload failed');
+      }
       return json.secure_url;
     }
 
-    async function uploadMedia(input, targetInputId, previewId, type) {
-      const file = input.files[0];
-      if (!file) return;
-      try {
-        const url = await cloudinaryUpload(file, type);
-        if (url) {
-          document.getElementById(targetInputId).value = url;
-          document.getElementById(previewId).src = url;
-          alert('✅ Uploaded! Ab upar "Publish Live" dabakar website par save karein.');
-        }
-      } catch (e) {
-        alert('❌ Upload error: ' + e.message);
+    async function uploadSingle(input, inputId, prevId) {
+      if (!input.files[0]) return;
+      const url = await cloudinaryUpload(input.files[0], 'image');
+      if (url) {
+        document.getElementById(inputId).value = url;
+        document.getElementById(prevId).src = url;
+        alert('Photo Uploaded!');
+      }
+    }
+
+    async function uploadCustomImg(input, idx) {
+      if (!input.files[0]) return;
+      const url = await cloudinaryUpload(input.files[0], 'image');
+      if (url) {
+        DATA.customSections[idx].image = url;
+        renderAllAdmin();
+        alert('Photo Added!');
+      }
+    }
+
+    async function uploadBridalImg(input, idx) {
+      if (!input.files[0]) return;
+      const url = await cloudinaryUpload(input.files[0], 'image');
+      if (url) {
+        DATA.bridalPackages[idx].image = url;
+        renderAllAdmin();
+        alert('Bridal Photo Updated!');
       }
     }
 
     async function addGalleryPhoto(input) {
-      const file = input.files[0];
-      if (!file) return;
-      try {
-        const url = await cloudinaryUpload(file, 'image');
-        if (url) {
-          DATA.photos.unshift(url);
-          renderAdminPhotos();
-          alert('✅ Photo Added!');
-        }
-      } catch (e) {
-        alert('❌ Upload error: ' + e.message);
+      if (!input.files[0]) return;
+      const url = await cloudinaryUpload(input.files[0], 'image');
+      if (url) {
+        DATA.photos.unshift(url);
+        renderAllAdmin();
+        alert('Photo Added!');
       }
     }
 
     async function addGalleryVideo(input) {
-      const file = input.files[0];
-      if (!file) return;
-      try {
-        const url = await cloudinaryUpload(file, 'video');
-        if (url) {
-          DATA.videos.unshift({ title: "New Salon Reel", url });
-          renderAdminVideos();
-          alert('✅ Video Added!');
-        }
-      } catch (e) {
-        alert('❌ Upload error: ' + e.message);
+      if (!input.files[0]) return;
+      const url = await cloudinaryUpload(input.files[0], 'video');
+      if (url) {
+        DATA.videos.unshift({ title: "New Salon Reel", url });
+        renderAllAdmin();
+        alert('Video Added!');
       }
     }
 
     function collectData() {
-      ['salonName', 'cityBadge', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'offerBanner', 'heroImage', 'beforeImage', 'afterImage'].forEach(k => {
+      ['salonName', 'tagline', 'heroTitle', 'cityBadge', 'heroSubtitle', 'offerBanner', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'aboutText', 'heroImage', 'beforeImage', 'afterImage'].forEach(k => {
         DATA[k] = document.getElementById('f-' + k).value.trim();
       });
       return DATA;
     }
 
     function downloadJson() {
-      const jsonStr = JSON.stringify(collectData(), null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(collectData(), null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'site-data.json';
@@ -405,13 +472,13 @@
       const repo = localStorage.getItem('tbb_gh_repo');
       const token = localStorage.getItem('tbb_gh_token');
       if (!repo || !token) {
-        alert('⚠️ 1-Click Publish ke liye upar Settings mein GitHub Repo aur Token save karein — ya "Download site-data.json" dabakar GitHub par upload karein.');
+        alert('1-Click Publish ke liye upar Settings mein GitHub Repo aur Token save karein — ya "Download site-data.json" dabakar GitHub par upload karein.');
         return;
       }
       const content = btoa(unescape(encodeURIComponent(JSON.stringify(collectData(), null, 2))));
       const apiUrl = `https://api.github.com/repos/${repo}/contents/site-data.json`;
       try {
-        let sha = undefined;
+        let sha;
         const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
         if (getRes.ok) {
           const existing = await getRes.json();
@@ -420,15 +487,15 @@
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: 'Update salon content via Owner Studio', content, sha })
+          body: JSON.stringify({ message: 'Update website via Master Studio', content, sha })
         });
         if (putRes.ok) {
-          alert('🚀 Published Live! 30 second mein aapki main website par saare changes dikhne lagenge.');
+          alert('Published Live! 30 second mein website par saare changes dikhne lagenge.');
         } else {
-          alert('❌ GitHub Publish failed. Repo name aur token check karein.');
+          alert('Publish failed. Repo aur Token check karein.');
         }
       } catch (e) {
-        alert('❌ Error: ' + e.message);
+        alert('Error: ' + e.message);
       }
     }
   </script>
