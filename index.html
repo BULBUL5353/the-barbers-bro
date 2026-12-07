@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Barber's Bro | Luxury Unisex Salon & Royal Bridal Studio, Muzaffarpur</title>
-  <meta name="description" content="The Barber's Bro — Muzaffarpur's #1 Classic Luxury Unisex Salon & Royal Bridal Studio. Expert HD & Airbrush Bridal Makeup, Keratin, Hair Straightening, Hydra Facials & Men's Grooming." />
+  <meta name="description" content="The Barber's Bro — Muzaffarpur's #1 Classic Luxury Unisex Salon & Royal Bridal Studio. See real Before & After Bridal Makeup, Keratin, Hair Straightening & Hydra Facial transformations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -59,7 +59,7 @@
       box-shadow: 0 12px 28px -6px rgba(201, 162, 75, 0.45);
     }
     .royal-card {
-      background: linear-gradient(180deg, rgba(26, 22, 18, 0.82) 0%, rgba(15, 13, 11, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(26, 22, 18, 0.84) 0%, rgba(15, 13, 11, 0.94) 100%);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(201, 162, 75, 0.22);
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -77,16 +77,61 @@
       background: linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.6), transparent);
     }
     #dust-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.45; }
-    .ba-container { position: relative; overflow: hidden; user-select: none; touch-action: pan-y; }
-    .ba-after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .ba-before-wrap { position: absolute; inset: 0; width: 50%; overflow: hidden; }
-    .ba-before { width: 100%; height: 100%; object-fit: cover; max-width: none; }
-    .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #DFBE6F; cursor: ew-resize; z-index: 20; }
-    .ba-knob {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 40px; height: 40px; border-radius: 9999px;
-      background: #DFBE6F; color: #090807; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; box-shadow: 0 0 20px rgba(0,0,0,0.7);
+
+    /* Universal Before/After Component */
+    .ba-widget {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .ba-widget img.ba-after-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ba-widget .ba-before-layer {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .ba-widget .ba-before-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      max-width: none;
+    }
+    .ba-widget .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #DFBE6F;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .ba-widget .ba-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #DFBE6F;
+      color: #090807;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0,0,0,0.75);
     }
   </style>
 </head>
@@ -112,11 +157,11 @@
         </div>
       </a>
       <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-widest text-stone-300">
-        <a href="#problem-solver" class="hover:text-gold-400 transition">Skin & Hair Care</a>
-        <a href="#services" class="hover:text-gold-400 transition">Menu</a>
+        <a href="#transformations" class="hover:text-gold-400 transition">Before & After</a>
+        <a href="#problem-solver" class="hover:text-gold-400 transition">Solutions</a>
+        <a href="#services" class="hover:text-gold-400 transition">Services</a>
         <a href="#bridal" class="hover:text-gold-400 transition">Bridal Studio</a>
-        <a href="#transformations" class="hover:text-gold-400 transition">Makeovers</a>
-        <a href="#gallery" class="hover:text-gold-400 transition">Portfolio</a>
+        <a href="#gallery" class="hover:text-gold-400 transition">Lookbook</a>
         <a href="#faq" class="hover:text-gold-400 transition">FAQs</a>
       </nav>
       <a href="#booking" class="classic-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
@@ -125,7 +170,7 @@
     </div>
   </header>
 
-  <!-- Classic Hero Section -->
+  <!-- Hero Section with Interactive Before & After Slider -->
   <section class="relative z-10 py-16 sm:py-24 border-b border-gold-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
@@ -138,44 +183,51 @@
           Timeless Elegance, <span class="classic-gold-text">Master Craftsmanship</span>
         </h1>
         <p id="hero-subtitle" class="font-editorial text-xl sm:text-2xl text-stone-300 max-w-2xl leading-relaxed">
-          From bespoke HD & Airbrush Bridal Makeovers to restorative Keratin therapies and Korean Glass-Skin facials — crafted for your finest moments.
+          Slide across any photo on our website to witness real Before & After Bridal Makeovers, Keratin transformations, and Korean Glass-Skin results.
         </p>
         <div class="flex flex-wrap gap-4 pt-2">
           <a href="#booking" class="classic-btn px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest">
             Claim 25% OFF VIP Pass
           </a>
-          <a href="#problem-solver" class="px-7 py-4 rounded-full border border-gold-500/40 bg-espresso/60 hover:border-gold-400 text-xs uppercase tracking-widest font-semibold transition">
-            Find Your Hair & Skin Solution
+          <a href="#transformations" class="px-7 py-4 rounded-full border border-gold-500/40 bg-espresso/60 hover:border-gold-400 text-xs uppercase tracking-widest font-semibold transition">
+            Explore Makeovers
           </a>
         </div>
         <div class="grid grid-cols-3 gap-6 pt-6 border-t border-gold-500/15 max-w-lg">
           <div>
             <p class="font-display text-2xl font-bold text-gold-400">100%</p>
-            <p class="text-xs text-stone-400">Sealed Authentic Products</p>
+            <p class="text-xs text-stone-400">Authentic Pro Brands</p>
           </div>
           <div>
             <p class="font-display text-2xl font-bold text-gold-400">HD & Air</p>
             <p class="text-xs text-stone-400">Waterproof Bridal Studio</p>
           </div>
           <div>
-            <p class="font-display text-2xl font-bold text-gold-400">Hygiene</p>
-            <p class="text-xs text-stone-400">Sterilized Tools & Kits</p>
+            <p class="font-display text-2xl font-bold text-gold-400">Real</p>
+            <p class="text-xs text-stone-400">Unfiltered Results</p>
           </div>
         </div>
       </div>
 
+      <!-- Hero Before & After Card -->
       <div class="lg:col-span-5">
         <div class="relative p-3 rounded-[2rem] border border-gold-500/35 bg-espresso/50 shadow-2xl">
-          <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5]">
-            <img id="hero-main-img" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80" alt="Luxury Bridal & Salon Studio" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
-            <div class="absolute bottom-5 left-5 right-5 royal-card p-4 rounded-2xl">
-              <p class="text-[10px] uppercase tracking-[0.25em] text-gold-400">Signature Atelier</p>
-              <p class="font-display text-base font-semibold mt-0.5">Bridal, Hair & Skin Sanctuary</p>
-            </div>
-          </div>
+          <div id="hero-ba-slot" class="rounded-[1.5rem] overflow-hidden aspect-[4/5]"></div>
+          <p class="text-center text-[11px] text-gold-300 mt-2.5 tracking-wider uppercase">↔ Slide left or right to compare Before & After</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Multi Before & After Makeover Showcase -->
+  <section id="transformations" class="relative z-10 py-20 bg-velvet/80 border-b border-gold-500/15 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Real Studio Results</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before & After <span class="classic-gold-text">Transformations</span></h2>
+        <p class="text-stone-400 text-sm mt-3">Drag the golden handle on every transformation below to see the real difference.</p>
+      </div>
+      <div id="makeovers-grid" class="grid md:grid-cols-3 gap-8"></div>
     </div>
   </section>
 
@@ -186,130 +238,105 @@
       <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">What Concern Can We <span class="classic-gold-text">Solve Today?</span></h2>
       <p class="text-stone-400 text-sm mt-3">Select your hair, skin, or bridal makeup concern below to see the exact recommended salon treatment.</p>
     </div>
-
     <div id="concerns-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Custom Extra Sections (Added dynamically from Admin Panel if owner creates any) -->
+  <!-- Custom Extra Sections (Added dynamically from Admin Panel) -->
   <section id="custom-sections-wrap" class="hidden relative z-10 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-8"></div>
   </section>
 
-  <!-- Before & After Makeover Slider -->
-  <section id="transformations" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Visible Proof</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before & After <span class="classic-gold-text">Transformation</span></h2>
-        <p class="text-stone-400 text-sm mt-3">Drag the golden slider to inspect our real salon results.</p>
-      </div>
-
-      <div class="max-w-3xl mx-auto p-3 rounded-3xl border border-gold-500/35 bg-espresso/60 shadow-2xl">
-        <div id="ba-box" class="ba-container rounded-2xl aspect-[16/10] w-full">
-          <img id="ba-after-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80" alt="After Makeover" class="ba-after" />
-          <div id="ba-before-wrap" class="ba-before-wrap">
-            <img id="ba-before-img" src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80" alt="Before Makeover" class="ba-before" />
-          </div>
-          <div id="ba-handle" class="ba-handle"><div class="ba-knob">↔</div></div>
-          <span class="absolute top-4 left-4 z-10 bg-black/75 border border-white/15 px-3 py-1 rounded-full text-xs">Before</span>
-          <span class="absolute top-4 right-4 z-10 bg-gold-500 text-obsidian font-bold px-3 py-1 rounded-full text-xs">After</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Full Services & Hair Length Calculator -->
-  <section id="services" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <div>
-        <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Transparent Rate Card</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Salon & Beauty <span class="classic-gold-text">Services</span></h2>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <input id="service-search" type="text" placeholder="Search facial, keratin, makeup, haircut..." class="bg-espresso border border-gold-500/25 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:border-gold-400 w-64" />
-        <select id="service-category" class="bg-espresso border border-gold-500/25 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400">
-          <option value="all">All Categories</option>
-          <option value="Hair">Hair Studio</option>
-          <option value="Skin">Skin & Facials</option>
-          <option value="Makeup">Makeup & Lashes</option>
-          <option value="Grooming">Men's Grooming</option>
-          <option value="Nails">Nails & Spa</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Hair Length Price Calculator -->
-    <div class="royal-card rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <span class="text-[11px] uppercase tracking-widest text-gold-400">No Hidden Charges</span>
-        <h3 class="font-display text-lg font-bold mt-1">Hair Straightening, Keratin & Botox Price Estimator</h3>
-        <p class="text-xs text-stone-400 mt-1">Select your hair length to check exact package pricing (includes complimentary Hair Spa).</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <select id="hair-length" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
-          <option value="1">Shoulder Length</option>
-          <option value="1.25">Mid-Back Length</option>
-          <option value="1.5">Waist-Long Hair</option>
-        </select>
-        <select id="hair-treatment" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
-          <option value="2999">Permanent Straightening (₹2,999+)</option>
-          <option value="3499">Brazilian Keratin (₹3,499+)</option>
-          <option value="3999">Hair Botox Repair (₹3,999+)</option>
-        </select>
-        <div class="bg-gold-500/15 border border-gold-500/40 rounded-xl px-5 py-2 text-center">
-          <span class="text-[10px] uppercase text-gold-400 block">Your Estimate</span>
-          <span id="calc-price" class="font-display text-xl font-bold text-white">₹2,999</span>
+  <section id="services" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Transparent Rate Card</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Salon & Beauty <span class="classic-gold-text">Services</span></h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <input id="service-search" type="text" placeholder="Search facial, keratin, makeup, haircut..." class="bg-espresso border border-gold-500/25 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:border-gold-400 w-64" />
+          <select id="service-category" class="bg-espresso border border-gold-500/25 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400">
+            <option value="all">All Categories</option>
+            <option value="Hair">Hair Studio</option>
+            <option value="Skin">Skin & Facials</option>
+            <option value="Makeup">Makeup & Lashes</option>
+            <option value="Grooming">Men's Grooming</option>
+            <option value="Nails">Nails & Spa</option>
+          </select>
         </div>
       </div>
-    </div>
 
-    <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <!-- Hair Length Price Calculator -->
+      <div class="royal-card rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-gold-400">No Hidden Charges</span>
+          <h3 class="font-display text-lg font-bold mt-1">Hair Straightening, Keratin & Botox Price Estimator</h3>
+          <p class="text-xs text-stone-400 mt-1">Select your hair length to check exact package pricing (includes complimentary Hair Spa).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="hair-length" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
+            <option value="1">Shoulder Length</option>
+            <option value="1.25">Mid-Back Length</option>
+            <option value="1.5">Waist-Long Hair</option>
+          </select>
+          <select id="hair-treatment" class="bg-obsidian border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm">
+            <option value="2999">Permanent Straightening (₹2,999+)</option>
+            <option value="3499">Brazilian Keratin (₹3,499+)</option>
+            <option value="3999">Hair Botox Repair (₹3,999+)</option>
+          </select>
+          <div class="bg-gold-500/15 border border-gold-500/40 rounded-xl px-5 py-2 text-center">
+            <span class="text-[10px] uppercase text-gold-400 block">Your Estimate</span>
+            <span id="calc-price" class="font-display text-xl font-bold text-white">₹2,999</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
   </section>
 
-  <!-- Royal Bridal Studio -->
-  <section id="bridal" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Bridal Atelier</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Royal <span class="classic-gold-text">Bridal Packages</span></h2>
-        <p class="text-stone-400 text-sm mt-3">MAC, NARS, Huda Beauty & Bobbi Brown luxury vanity with private bridal suite & trial option.</p>
-      </div>
-      <div id="bridal-grid" class="grid md:grid-cols-3 gap-8"></div>
+  <!-- Royal Bridal Studio (With Before & After Sliders on Every Package) -->
+  <section id="bridal" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Bridal Atelier</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Royal <span class="classic-gold-text">Bridal Packages</span></h2>
+      <p class="text-stone-400 text-sm mt-3">Slide on each bridal package card to compare Natural vs Final Bridal Makeover look.</p>
     </div>
+    <div id="bridal-grid" class="grid md:grid-cols-3 gap-8"></div>
   </section>
 
   <!-- VIP Membership Cards -->
-  <section class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Privilege Club</div>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Annual VIP <span class="classic-gold-text">Memberships</span></h2>
+  <section class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Privilege Club</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Annual VIP <span class="classic-gold-text">Memberships</span></h2>
+      </div>
+      <div id="memberships-grid" class="grid md:grid-cols-2 gap-8"></div>
     </div>
-    <div id="memberships-grid" class="grid md:grid-cols-2 gap-8"></div>
   </section>
 
-  <!-- Lookbook Gallery & Reels -->
-  <section id="gallery" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Studio Portfolio</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Bridal & Hair <span class="classic-gold-text">Lookbook & Reels</span></h2>
-      </div>
-      <div id="videos-grid" class="grid md:grid-cols-3 gap-6 mb-12"></div>
-      <div id="photos-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+  <!-- Lookbook Before/After Gallery & Video Reels -->
+  <section id="gallery" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Studio Portfolio</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before/After <span class="classic-gold-text">Lookbook & Reels</span></h2>
+      <p class="text-stone-400 text-sm mt-2">Every lookbook card is interactive — drag the golden slider to compare.</p>
     </div>
+    <div id="videos-grid" class="grid md:grid-cols-3 gap-6 mb-12"></div>
+    <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <!-- Client Reviews & Salon FAQs -->
-  <section id="faq" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="grid lg:grid-cols-12 gap-12">
-      <!-- Reviews -->
+  <section id="faq" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
       <div class="lg:col-span-5 space-y-6">
         <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Client Love</span>
         <h2 class="font-display text-3xl font-bold">Verified <span class="classic-gold-text">Reviews</span></h2>
         <div id="reviews-list" class="space-y-4"></div>
       </div>
 
-      <!-- FAQs -->
       <div class="lg:col-span-7 space-y-6">
         <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Common Questions</span>
         <h2 class="font-display text-3xl font-bold">Bridal & Salon <span class="classic-gold-text">FAQs</span></h2>
@@ -398,16 +425,38 @@
       offerBanner: "✨ Royal Bridal & Makeover Season: Flat 25% OFF on Bridal Packages, Keratin & Hydra Facials in Muzaffarpur!",
       cityBadge: "Club Road, Mithanpura, Muzaffarpur",
       heroTitle: "Timeless Elegance, Master Craftsmanship",
-      heroSubtitle: "From bespoke HD & Airbrush Bridal Makeovers to restorative Keratin therapies and Korean Glass-Skin facials — crafted for your finest moments.",
+      heroSubtitle: "Slide across any photo on our website to witness real Before & After Bridal Makeovers, Keratin transformations, and Korean Glass-Skin results.",
       aboutText: "Muzaffarpur's classic luxury unisex salon & royal bridal studio — blending international hair & skin science with timeless hospitality.",
       address: "Club Road, Near Mithanpura Chowk, Muzaffarpur, Bihar 842002",
       hours: "Open Daily: 10:00 AM – 9:00 PM",
       phone: "+91 98350 00000",
       whatsappNumber: "919835000000",
       mapLink: "https://maps.google.com/?q=Mithanpura+Muzaffarpur",
-      heroImage: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
-      beforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
-      afterImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+      heroBeforeImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
+      heroAfterImage: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
+      makeovers: [
+        {
+          title: "Brazilian Keratin & Silk Straightening",
+          tag: "Hair Studio",
+          before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
+          after: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
+          desc: "Frizzy, dry hair transformed into mirror-smooth, glossy strands."
+        },
+        {
+          title: "Royal HD Bridal Makeover",
+          tag: "Bridal Studio",
+          before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=80",
+          after: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
+          desc: "Waterproof MAC & Huda Beauty bridal finish with royal hairstyling."
+        },
+        {
+          title: "Korean Glass-Skin Hydra Facial",
+          tag: "Skin Care",
+          before: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=80",
+          after: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80",
+          desc: "Deep tan removal and 7-step hydration glow in a single session."
+        }
+      ],
       concerns: [
         { problem: "Frizzy, Dry & Damaged Hair", solution: "Brazilian Keratin + Olaplex Bond Repair", price: "₹3,499", desc: "Tames humidity frizz and restores mirror-like shine for up to 5 months." },
         { problem: "Sun Tan, Dullness & Uneven Skin", solution: "O3+ Bridal Glow / Korean Hydra Facial", price: "₹1,499", desc: "Deep pore vacuum cleansing + Vitamin-C brightening infusion." },
@@ -417,7 +466,7 @@
         { problem: "Chipped / Short Bridal Nails", solution: "Soft-Gel Bridal Nail Extensions & Art", price: "₹1,199", desc: "Long-lasting natural feel with custom bridal shimmer designs." }
       ],
       services: [
-        { name: "Permanent Hair Straightening", category: "Hair", price: "₹2,999", desc: "L'Oréal Xtenso silk-smooth finish with complimentary hair spa." },
+        { name: "Permanent Hair Straightening", category: "Hair", price: "₹2,999", desc: "L'Oréal Xtenso silk-smooth finish with free hair spa." },
         { name: "Brazilian Keratin Therapy", category: "Hair", price: "₹3,499", desc: "Frizz-free glossy shine lasting up to 5 months." },
         { name: "O3+ Bridal Glow Facial", category: "Skin", price: "₹1,499", desc: "Instant radiance & deep tan removal facial." },
         { name: "Korean Glass Skin Hydra Facial", category: "Skin", price: "₹1,999", desc: "7-step hydration therapy for luminous skin." },
@@ -428,17 +477,20 @@
       bridalPackages: [
         {
           title: "Engagement & Reception HD", price: "₹7,999", tag: "Popular",
-          image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+          before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80",
+          after: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
           features: ["HD Waterproof Makeup", "Hairstyling & Lehenga Draping", "Premium Lashes & Nail Polish"]
         },
         {
           title: "Royal HD Bridal Studio", price: "₹14,999", tag: "Best Seller",
-          image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+          before: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+          after: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
           features: ["MAC / Huda Pro HD Bridal Makeup", "Luxury Floral Bun & Dupatta Setting", "Complimentary Pre-Bridal O3+ Facial"]
         },
         {
           title: "Signature Airbrush Bride", price: "₹21,999", tag: "Luxury",
-          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
+          after: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
           features: ["Silicon Airbrush Flawless Finish", "Complete Pre-Bridal Body Polishing", "Private Bridal Dressing Suite"]
         }
       ],
@@ -457,11 +509,27 @@
         { q: "Do you offer bridal makeup trials before booking?", a: "Yes! You can book a mini consultation & patch test at our Club Road studio before locking your wedding date." }
       ],
       customSections: [],
-      photos: [
-        "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80",
-        "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80",
-        "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80",
-        "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80"
+      lookbookPairs: [
+        {
+          label: "Smoothening & Gloss",
+          before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80",
+          after: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          label: "Party Glam Makeover",
+          before: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80",
+          after: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          label: "Bridal Hair & Veil",
+          before: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80",
+          after: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          label: "Keratin Spa Finish",
+          before: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80",
+          after: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80"
+        }
       ],
       videos: [
         { title: "Bridal Makeover Transformation", url: "https://assets.mixkit.co/videos/preview/mixkit-woman-getting-her-makeup-done-39875-large.mp4" },
@@ -471,6 +539,47 @@
     };
 
     let SITE_DATA = DEFAULT_DATA;
+
+    // Reusable Before/After HTML Builder
+    function buildBAWidget(beforeUrl, afterUrl, extraClasses = 'w-full h-full', badgeText = '') {
+      const safeBefore = beforeUrl || afterUrl;
+      const safeAfter = afterUrl || beforeUrl;
+      return `
+        <div class="ba-widget ${extraClasses}" data-ba="true">
+          <img src="${safeAfter}" alt="After Makeover" class="ba-after-img" />
+          <div class="ba-before-layer">
+            <img src="${safeBefore}" alt="Before Makeover" />
+          </div>
+          <div class="ba-line"><div class="ba-circle">↔</div></div>
+          <span class="absolute top-3 left-3 z-10 bg-black/75 border border-white/15 px-2.5 py-0.5 rounded-full text-[10px] font-semibold">Before</span>
+          <span class="absolute top-3 right-3 z-10 bg-gold-500 text-obsidian font-bold px-2.5 py-0.5 rounded-full text-[10px]">${badgeText || 'After'}</span>
+        </div>
+      `;
+    }
+
+    // Activate All Before/After Sliders on Page
+    function bindAllBAWidgets() {
+      document.querySelectorAll('[data-ba="true"]').forEach(box => {
+        const beforeLayer = box.querySelector('.ba-before-layer');
+        const line = box.querySelector('.ba-line');
+        const updatePos = (clientX) => {
+          const rect = box.getBoundingClientRect();
+          if (!rect.width) return;
+          let pct = ((clientX - rect.left) / rect.width) * 100;
+          pct = Math.max(4, Math.min(96, pct));
+          beforeLayer.style.width = pct + '%';
+          line.style.left = pct + '%';
+        };
+        box.addEventListener('mousemove', e => updatePos(e.clientX));
+        box.addEventListener('click', e => updatePos(e.clientX));
+        box.addEventListener('touchmove', e => {
+          if (e.touches && e.touches[0]) updatePos(e.touches[0].clientX);
+        }, { passive: true });
+        box.addEventListener('touchstart', e => {
+          if (e.touches && e.touches[0]) updatePos(e.touches[0].clientX);
+        }, { passive: true });
+      });
+    }
 
     async function initSite() {
       try {
@@ -504,9 +613,30 @@
       document.getElementById('footer-wa-btn').href = `https://wa.me/${SITE_DATA.whatsappNumber}`;
       document.getElementById('float-wa').href = `https://wa.me/${SITE_DATA.whatsappNumber}`;
 
-      if (SITE_DATA.heroImage) document.getElementById('hero-main-img').src = SITE_DATA.heroImage;
-      if (SITE_DATA.beforeImage) document.getElementById('ba-before-img').src = SITE_DATA.beforeImage;
-      if (SITE_DATA.afterImage) document.getElementById('ba-after-img').src = SITE_DATA.afterImage;
+      // Hero Before/After
+      document.getElementById('hero-ba-slot').innerHTML = buildBAWidget(
+        SITE_DATA.heroBeforeImage || SITE_DATA.beforeImage,
+        SITE_DATA.heroAfterImage || SITE_DATA.heroImage,
+        'w-full h-full'
+      );
+
+      // Multi Makeovers Grid
+      document.getElementById('makeovers-grid').innerHTML = (SITE_DATA.makeovers || []).map(m => `
+        <div class="royal-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="h-72">
+            ${buildBAWidget(m.before, m.after, 'w-full h-full', m.tag || 'After')}
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">${m.title}</h3>
+              <p class="text-xs text-stone-400 mt-2 leading-relaxed">${m.desc || ''}</p>
+            </div>
+            <button onclick="selectConcernBooking('${(m.title || '').replace(/'/g, "\\'")}')" class="mt-4 text-left text-xs font-bold text-gold-400 hover:underline">
+              Book Similar Makeover →
+            </button>
+          </div>
+        </div>
+      `).join('');
 
       // Concerns
       document.getElementById('concerns-grid').innerHTML = (SITE_DATA.concerns || []).map(c => `
@@ -526,14 +656,14 @@
         </div>
       `).join('');
 
-      // Custom Extra Sections
+      // Custom Extra Sections (supports Before & After too!)
       const customList = SITE_DATA.customSections || [];
       const customWrap = document.getElementById('custom-sections-wrap');
       if (customList.length > 0) {
         customWrap.classList.remove('hidden');
         document.getElementById('custom-sections-grid').innerHTML = customList.map(sec => `
           <div class="royal-card rounded-3xl overflow-hidden flex flex-col sm:flex-row">
-            ${sec.image ? `<img src="${sec.image}" class="sm:w-48 h-52 sm:h-auto object-cover" />` : ''}
+            ${(sec.beforeImage || sec.image) ? `<div class="sm:w-52 h-56 sm:h-auto">${buildBAWidget(sec.beforeImage || sec.image, sec.image || sec.beforeImage, 'w-full h-full')}</div>` : ''}
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 ${sec.badge ? `<span class="text-[10px] uppercase tracking-widest bg-gold-500 text-obsidian font-bold px-2.5 py-0.5 rounded-full">${sec.badge}</span>` : ''}
@@ -553,12 +683,11 @@
 
       renderServices();
 
-      // Bridal
+      // Bridal Packages (Each with Before & After Slider)
       document.getElementById('bridal-grid').innerHTML = (SITE_DATA.bridalPackages || []).map(b => `
         <div class="royal-card rounded-3xl overflow-hidden flex flex-col">
-          <div class="relative h-64">
-            <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover" />
-            <span class="absolute top-4 right-4 bg-gold-500 text-obsidian text-xs font-bold px-3 py-1 rounded-full">${b.tag || 'Bridal'}</span>
+          <div class="h-64">
+            ${buildBAWidget(b.before || b.image, b.after || b.image, 'w-full h-full', b.tag || 'Bridal')}
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
@@ -592,7 +721,7 @@
         </div>
       `).join('');
 
-      // Videos & Photos
+      // Videos
       document.getElementById('videos-grid').innerHTML = (SITE_DATA.videos || []).map(v => `
         <div class="royal-card rounded-2xl overflow-hidden">
           <video src="${v.url}" class="w-full aspect-[9/14] object-cover bg-black" controls muted playsinline loop></video>
@@ -600,9 +729,15 @@
         </div>
       `).join('');
 
-      document.getElementById('photos-grid').innerHTML = (SITE_DATA.photos || []).map(url => `
-        <div class="rounded-2xl overflow-hidden border border-gold-500/20 aspect-square group">
-          <img src="${url}" alt="Salon Lookbook" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      // Lookbook Before & After Cards
+      document.getElementById('photos-grid').innerHTML = (SITE_DATA.lookbookPairs || []).map(p => `
+        <div class="royal-card rounded-2xl overflow-hidden">
+          <div class="aspect-square">
+            ${buildBAWidget(p.before, p.after, 'w-full h-full')}
+          </div>
+          <div class="p-3 text-center">
+            <p class="font-display text-xs font-semibold text-gold-300">${p.label || 'Makeover Look'}</p>
+          </div>
         </div>
       `).join('');
 
@@ -624,6 +759,9 @@
           <p class="text-xs text-stone-300 mt-3 leading-relaxed">${f.a}</p>
         </details>
       `).join('');
+
+      // Bind interactive sliding on all Before/After widgets
+      bindAllBAWidgets();
     }
 
     function renderServices() {
@@ -660,20 +798,6 @@
     }
     document.getElementById('hair-length').addEventListener('change', updateCalc);
     document.getElementById('hair-treatment').addEventListener('change', updateCalc);
-
-    // Before/After Slider
-    const baBox = document.getElementById('ba-box');
-    const baWrap = document.getElementById('ba-before-wrap');
-    const baHandle = document.getElementById('ba-handle');
-    function moveSlider(clientX) {
-      const rect = baBox.getBoundingClientRect();
-      let pct = Math.max(5, Math.min(95, ((clientX - rect.left) / rect.width) * 100));
-      baWrap.style.width = pct + '%';
-      baHandle.style.left = pct + '%';
-    }
-    baBox.addEventListener('mousemove', e => { if (e.buttons === 1) moveSlider(e.clientX); });
-    baBox.addEventListener('click', e => moveSlider(e.clientX));
-    baBox.addEventListener('touchmove', e => moveSlider(e.touches[0].clientX), { passive: true });
 
     // VIP Pass
     document.getElementById('cust-name').addEventListener('input', e => document.getElementById('pass-name').textContent = e.target.value || 'VIP Guest');
