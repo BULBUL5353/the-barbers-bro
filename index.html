@@ -137,14 +137,93 @@
       font-weight: 800;
       box-shadow: 0 0 18px rgba(0,0,0,0.75);
     }
+
+    /* 3-Bar Classic Drawer */
+    .drawer-nav-item.active-item {
+      background: linear-gradient(135deg, rgba(232, 202, 122, 0.2) 0%, rgba(159, 120, 38, 0.15) 100%);
+      border-color: rgba(223, 190, 111, 0.65);
+      color: #F5E3A1;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-gold-500 selection:text-obsidian">
 
   <canvas id="dust-canvas"></canvas>
 
+  <!-- 3-Bar (☰) Royal Section Explorer Drawer -->
+  <div id="three-bar-overlay" onclick="toggleThreeBarMenu(false)" class="hidden fixed inset-0 z-[65] bg-black/75 backdrop-blur-sm transition-opacity"></div>
+  <aside id="three-bar-drawer" class="fixed top-0 right-0 bottom-0 z-[70] w-80 max-w-[88vw] bg-gradient-to-b from-espresso via-obsidian to-obsidian border-l border-gold-500/35 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gold-500/20 flex items-center justify-between">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold-400">Explore By Feature</p>
+        <h3 class="font-display text-base font-bold classic-gold-text mt-0.5">SALON SECTIONS</h3>
+      </div>
+      <button onclick="toggleThreeBarMenu(false)" aria-label="Close Menu" class="w-9 h-9 rounded-full border border-gold-500/30 bg-obsidian text-gold-300 hover:border-gold-400 flex items-center justify-center text-sm font-bold">✕</button>
+    </div>
+
+    <div class="p-4 overflow-y-auto flex-1 space-y-2 text-xs">
+      <p class="text-[11px] text-stone-400 px-1 pb-1">Kisi bhi section ko alag se dekhne ke liye tap karein:</p>
+
+      <button onclick="selectSingleSection('all', 'Full Website')" id="menu-item-all" class="drawer-nav-item active-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">🏛️ Full Website (All Sections)</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('announcements', 'Offers & Announcements')" id="menu-item-announcements" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">📢 Offers & Announcements</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('transformations', 'Before & After Makeovers')" id="menu-item-transformations" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">✨ Before & After Makeovers</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('problem-solver', 'Skin & Hair Problem Solver')" id="menu-item-problem-solver" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">🩺 Skin & Hair Problem Solver</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('services', 'Services & Rate Card')" id="menu-item-services" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">💇 Services & Rate Card</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('bridal', 'Royal Bridal Studio')" id="menu-item-bridal" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">💍 Royal Bridal Studio</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('memberships', 'VIP Memberships')" id="menu-item-memberships" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">👑 VIP Memberships</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('gallery', 'Lookbook & Video Reels')" id="menu-item-gallery" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">📸 Lookbook & Video Reels</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('faq', 'Client Reviews & FAQs')" id="menu-item-faq" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">⭐ Reviews & Bridal FAQs</span>
+        <span class="text-gold-400">→</span>
+      </button>
+
+      <button onclick="selectSingleSection('booking', 'Book VIP Entry Pass')" id="menu-item-booking" class="drawer-nav-item w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] hover:border-gold-500/45 flex items-center justify-between transition">
+        <span class="font-semibold">🎫 Book VIP Entry Pass</span>
+        <span class="text-gold-400">→</span>
+      </button>
+    </div>
+
+    <div class="p-4 border-t border-gold-500/20">
+      <button onclick="selectSingleSection('booking', 'Book VIP Entry Pass')" class="w-full classic-btn py-3 rounded-xl font-bold text-xs uppercase tracking-widest">
+        Book Appointment Now
+      </button>
+    </div>
+  </aside>
+
   <!-- Optional Welcome Announcement Modal -->
-  <div id="promo-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="promo-modal" class="hidden fixed inset-0 z-[75] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="announcement-glow rounded-3xl max-w-md w-full p-7 sm:p-8 text-center relative">
       <button onclick="closePromoModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold">✕</button>
       <span id="modal-badge" class="inline-block px-3.5 py-1 rounded-full bg-gold-500 text-obsidian text-[11px] font-bold uppercase tracking-widest">Special Announcement</span>
@@ -164,34 +243,59 @@
     ✨ Royal Bridal & Makeover Season: Flat 25% OFF on Bridal Packages, Keratin & Hydra Facials in Muzaffarpur!
   </div>
 
-  <!-- Classic Header -->
+  <!-- Classic Header with 3-Bar (☰) Button -->
   <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-xl border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-espresso flex items-center justify-center font-display text-gold-400 font-bold text-lg shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="#" onclick="selectSingleSection('all', 'Full Website')" class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold-500/70 bg-espresso flex items-center justify-center font-display text-gold-400 font-bold text-base sm:text-lg shadow-inner shrink-0">
           BB
         </div>
         <div>
-          <span id="nav-salon-name" class="font-display text-lg sm:text-xl font-bold tracking-widest classic-gold-text block leading-none">THE BARBER'S BRO</span>
-          <span id="nav-tagline" class="text-[10px] uppercase tracking-[0.28em] text-stone-400 mt-1 block">Classic Unisex Salon & Bridal Atelier</span>
+          <span id="nav-salon-name" class="font-display text-base sm:text-xl font-bold tracking-widest classic-gold-text block leading-none">THE BARBER'S BRO</span>
+          <span id="nav-tagline" class="text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-stone-400 mt-1 block">Classic Unisex Salon & Bridal Atelier</span>
         </div>
       </a>
-      <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-widest text-stone-300">
-        <a href="#announcements" class="text-gold-400 font-semibold hover:text-gold-300 transition">Offers</a>
-        <a href="#transformations" class="hover:text-gold-400 transition">Before & After</a>
-        <a href="#problem-solver" class="hover:text-gold-400 transition">Solutions</a>
-        <a href="#services" class="hover:text-gold-400 transition">Services</a>
-        <a href="#bridal" class="hover:text-gold-400 transition">Bridal Studio</a>
-        <a href="#gallery" class="hover:text-gold-400 transition">Lookbook</a>
+
+      <nav class="hidden xl:flex items-center gap-6 text-xs uppercase tracking-widest text-stone-300">
+        <button onclick="selectSingleSection('announcements', 'Offers & Announcements')" class="text-gold-400 font-semibold hover:text-gold-300 transition">Offers</button>
+        <button onclick="selectSingleSection('transformations', 'Before & After Makeovers')" class="hover:text-gold-400 transition">Before & After</button>
+        <button onclick="selectSingleSection('problem-solver', 'Skin & Hair Problem Solver')" class="hover:text-gold-400 transition">Solutions</button>
+        <button onclick="selectSingleSection('services', 'Services & Rate Card')" class="hover:text-gold-400 transition">Services</button>
+        <button onclick="selectSingleSection('bridal', 'Royal Bridal Studio')" class="hover:text-gold-400 transition">Bridal Studio</button>
+        <button onclick="selectSingleSection('gallery', 'Lookbook & Video Reels')" class="hover:text-gold-400 transition">Lookbook</button>
       </nav>
-      <a href="#booking" class="classic-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
-        Book Appointment
-      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="selectSingleSection('booking', 'Book VIP Entry Pass')" class="hidden sm:inline-block classic-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          Book Appointment
+        </button>
+
+        <!-- 3-Bar (☰) Feature Explorer Button -->
+        <button onclick="toggleThreeBarMenu(true)" aria-label="Open Sections Menu" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gold-500/45 bg-espresso/90 hover:border-gold-400 text-gold-300 transition shadow-lg">
+          <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span class="text-xs font-bold uppercase tracking-wider">Sections</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Single-Section Active Filter Bar (Appears when customer selects a specific section from 3-Bar menu) -->
+    <div id="focused-section-bar" class="hidden bg-espresso/95 border-t border-gold-500/25 px-4 py-2.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-stone-400">Viewing Feature:</span>
+          <span id="focused-section-name" class="font-display font-bold text-gold-400">Royal Bridal Studio</span>
+        </div>
+        <button onclick="selectSingleSection('all', 'Full Website')" class="classic-btn px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider">
+          ← View Full Website
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Hero Section with Interactive Before & After Slider -->
-  <section class="relative z-10 py-14 sm:py-20 border-b border-gold-500/15">
+  <section id="hero-section" data-site-section="hero" class="relative z-10 py-14 sm:py-20 border-b border-gold-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-espresso border border-gold-500/35 text-xs text-gold-300">
@@ -209,9 +313,9 @@
           <a href="#booking" class="classic-btn px-8 py-4 rounded-full font-bold text-xs uppercase tracking-widest">
             Claim 25% OFF VIP Pass
           </a>
-          <a href="#transformations" class="px-7 py-4 rounded-full border border-gold-500/40 bg-espresso/60 hover:border-gold-400 text-xs uppercase tracking-widest font-semibold transition">
-            Explore Makeovers
-          </a>
+          <button onclick="toggleThreeBarMenu(true)" class="px-7 py-4 rounded-full border border-gold-500/40 bg-espresso/60 hover:border-gold-400 text-xs uppercase tracking-widest font-semibold transition">
+            ☰ Browse All Features
+          </button>
         </div>
         <div class="grid grid-cols-3 gap-6 pt-6 border-t border-gold-500/15 max-w-lg">
           <div>
@@ -239,7 +343,7 @@
   </section>
 
   <!-- HIGH-VISIBILITY ROYAL ANNOUNCEMENT & SPECIAL OFFER SPOTLIGHT -->
-  <section id="announcements" class="relative z-10 pt-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <section id="announcements" data-site-section="announcements" class="relative z-10 pt-14 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div id="spotlight-announcement-box" class="announcement-glow rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
       <div class="space-y-2 max-w-3xl">
         <div class="flex flex-wrap items-center gap-2.5">
@@ -261,15 +365,15 @@
         </button>
       </div>
     </div>
-  </section>
 
-  <!-- Custom Extra Offer / Announcement Cards -->
-  <section id="custom-sections-wrap" class="hidden relative z-10 pt-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-6"></div>
+    <!-- Custom Extra Offer / Announcement Cards -->
+    <div id="custom-sections-wrap" class="hidden pt-8">
+      <div id="custom-sections-grid" class="grid md:grid-cols-2 gap-6"></div>
+    </div>
   </section>
 
   <!-- Multi Before & After Makeover Showcase -->
-  <section id="transformations" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <section id="transformations" data-site-section="transformations" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Real Studio Results</div>
       <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Before & After <span class="classic-gold-text">Transformations</span></h2>
@@ -278,8 +382,8 @@
     <div id="makeovers-grid" class="grid md:grid-cols-3 gap-8"></div>
   </section>
 
-  <!-- Beauty, Hair & Makeup Problem Solver (With Offer Tags & Cut Prices) -->
-  <section id="problem-solver" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+  <!-- Beauty, Hair & Makeup Problem Solver -->
+  <section id="problem-solver" data-site-section="problem-solver" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Expert Consultation</div>
@@ -290,8 +394,8 @@
     </div>
   </section>
 
-  <!-- Full Services & Hair Length Calculator (With Offer Badges & Cut Prices) -->
-  <section id="services" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <!-- Full Services & Hair Length Calculator -->
+  <section id="services" data-site-section="services" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
         <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Transparent Rate Card & Offers</span>
@@ -338,8 +442,8 @@
     <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Royal Bridal Studio (With Offer Badges & Cut Prices) -->
-  <section id="bridal" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+  <!-- Royal Bridal Studio -->
+  <section id="bridal" data-site-section="bridal" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-14">
         <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Bridal Atelier</div>
@@ -351,7 +455,7 @@
   </section>
 
   <!-- VIP Membership Cards -->
-  <section class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+  <section id="memberships" data-site-section="memberships" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Privilege Club</div>
       <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Annual VIP <span class="classic-gold-text">Memberships</span></h2>
@@ -360,7 +464,7 @@
   </section>
 
   <!-- Lookbook Before/After Gallery & Video Reels -->
-  <section id="gallery" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
+  <section id="gallery" data-site-section="gallery" class="relative z-10 py-20 bg-velvet/80 border-y border-gold-500/15 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <div class="ornament-divider text-xs uppercase tracking-[0.28em] text-gold-400">Studio Portfolio</div>
@@ -373,7 +477,7 @@
   </section>
 
   <!-- Client Reviews & Salon FAQs -->
-  <section id="faq" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <section id="faq" data-site-section="faq" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="grid lg:grid-cols-12 gap-12">
       <div class="lg:col-span-5 space-y-6">
         <span class="text-xs uppercase tracking-[0.28em] text-gold-400">Client Love</span>
@@ -390,7 +494,7 @@
   </section>
 
   <!-- VIP Digital Booking Pass -->
-  <section id="booking" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+  <section id="booking" data-site-section="booking" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
     <div class="royal-card rounded-3xl p-8 sm:p-12 border border-gold-500/40">
       <div class="grid md:grid-cols-2 gap-10 items-center">
         <div>
@@ -562,7 +666,7 @@
         { name: "Royal Platinum Couple Card", price: "₹3,499 / Year", badge: "Best Value", perks: ["Flat 40% OFF for Couple / Family", "4 Complimentary Hydra Facials or Spas", "15% OFF on Bridal Packages"] }
       ],
       reviews: [
-        { client: "Ananya Singh", service: "Royal HD Bridal Makeup", text: "My bridal makeup stayed flawless till 5 AM without looking heavy or cakey. Best studio in Muzaffarpur!" },
+        { client: "Ananya Singh", service: "Royal HD Bridal Makeup", text: "My bridal makeup stayed flawless till 5 AM without looking cakey. Best studio in Muzaffarpur!" },
         { client: "Priya Kumari", service: "Brazilian Keratin", text: "My frizzy hair turned super silky and manageable. Very hygienic salon and polite staff." },
         { client: "Rohit Raj", service: "Haircut & Hydra Facial", text: "Great ambience and genuine products. Their hot towel beard grooming is top notch." }
       ],
@@ -586,6 +690,52 @@
     };
 
     let SITE_DATA = DEFAULT_DATA;
+    let ACTIVE_VIEW = 'all';
+
+    // 3-Bar Drawer Toggle & Single-Section View Switcher
+    function toggleThreeBarMenu(open) {
+      const overlay = document.getElementById('three-bar-overlay');
+      const drawer = document.getElementById('three-bar-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function selectSingleSection(sectionKey, label) {
+      ACTIVE_VIEW = sectionKey;
+      toggleThreeBarMenu(false);
+
+      document.querySelectorAll('.drawer-nav-item').forEach(btn => btn.classList.remove('active-item'));
+      const activeBtn = document.getElementById('menu-item-' + sectionKey);
+      if (activeBtn) activeBtn.classList.add('active-item');
+
+      const allSections = document.querySelectorAll('[data-site-section]');
+      const focusBar = document.getElementById('focused-section-bar');
+
+      if (sectionKey === 'all') {
+        allSections.forEach(sec => {
+          if (sec.id === 'announcements' && SITE_DATA.announcement && SITE_DATA.announcement.enabled === false) return;
+          sec.classList.remove('hidden');
+        });
+        focusBar.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        allSections.forEach(sec => {
+          if (sec.getAttribute('data-site-section') === sectionKey) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+        document.getElementById('focused-section-name').textContent = label || sectionKey;
+        focusBar.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
 
     function buildBAWidget(beforeUrl, afterUrl, extraClasses = 'w-full h-full', badgeText = '') {
       const safeBefore = beforeUrl || afterUrl;
@@ -652,6 +802,9 @@
     }
 
     function selectConcernBooking(text) {
+      if (ACTIVE_VIEW !== 'all' && ACTIVE_VIEW !== 'booking') {
+        selectSingleSection('booking', 'Book VIP Entry Pass');
+      }
       document.getElementById('cust-service').value = text;
       document.getElementById('pass-service').textContent = text;
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
@@ -666,11 +819,10 @@
         topBanner.classList.add('hidden');
       }
 
-      // Spotlight Announcement & Optional Modal
       const ann = SITE_DATA.announcement || {};
       const annSection = document.getElementById('announcements');
       if (ann.enabled !== false && ann.title) {
-        annSection.classList.remove('hidden');
+        if (ACTIVE_VIEW === 'all' || ACTIVE_VIEW === 'announcements') annSection.classList.remove('hidden');
         document.getElementById('ann-badge').textContent = ann.badge || 'Special Announcement';
         document.getElementById('ann-validity').textContent = ann.validity || 'Limited Time';
         document.getElementById('ann-title').textContent = ann.title;
@@ -728,7 +880,6 @@
         </div>
       `).join('');
 
-      // Problem Solver Cards (With Offer Badge & Cut Price)
       document.getElementById('concerns-grid').innerHTML = (SITE_DATA.concerns || []).map(c => `
         <div class="royal-card rounded-2xl p-6 flex flex-col justify-between relative">
           <div>
@@ -755,7 +906,6 @@
         </div>
       `).join('');
 
-      // Custom Extra Announcement / Offer Cards
       const customList = SITE_DATA.customSections || [];
       const customWrap = document.getElementById('custom-sections-wrap');
       if (customList.length > 0) {
@@ -785,7 +935,6 @@
 
       renderServices();
 
-      // Bridal Packages (With Offer Badges & Cut Price)
       document.getElementById('bridal-grid').innerHTML = (SITE_DATA.bridalPackages || []).map(b => `
         <div class="royal-card rounded-3xl overflow-hidden flex flex-col">
           <div class="h-64">
