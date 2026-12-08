@@ -72,17 +72,18 @@
 
   <!-- Main Classic Tabbed Dashboard -->
   <div id="admin-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-6 pb-24">
-    <!-- Top Brand & Save Bar -->
+    <!-- Top Brand, Save & Download Bar -->
     <div class="royal-panel p-5 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xl">
       <div class="flex items-center gap-3.5">
         <div class="w-11 h-11 rounded-full bg-espresso border border-gold-500/60 flex items-center justify-center font-display text-gold-400 font-bold text-lg">BB</div>
         <div>
           <h1 class="font-display text-lg sm:text-xl font-bold classic-gold-text">THE BARBER'S BRO — OWNER ATELIER</h1>
-          <p class="text-xs text-stone-400">Zero setup — seedha phone gallery se photo chunein aur Download Data dabakar GitHub par upload karein</p>
+          <p id="save-status-text" class="text-xs text-stone-400">Changes karne ke baad Save dabayein, aur live site ke liye Download Data karein</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2.5">
-        <button onclick="downloadJson()" class="classic-btn font-bold px-5 py-3 rounded-xl text-xs uppercase tracking-wider shadow-lg">⬇️ Download site-data.json (Save All Changes)</button>
+        <button onclick="saveDraftToBrowser()" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold px-5 py-3 rounded-xl text-xs uppercase tracking-wider shadow-lg">💾 Save Changes</button>
+        <button onclick="downloadJson()" class="classic-btn font-bold px-5 py-3 rounded-xl text-xs uppercase tracking-wider shadow-lg">⬇️ Download site-data.json</button>
       </div>
     </div>
 
@@ -264,15 +265,20 @@
       </div>
     </div>
 
-    <!-- TAB 6: VIDEOS & REELS -->
+    <!-- TAB 6: VIDEOS & REELS (DIRECT GALLERY PICKER + REMOVE) -->
     <div id="tab-media" class="tab-content hidden">
       <div class="royal-panel rounded-3xl p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-500/15 pb-4">
           <div>
-            <h2 class="font-display text-base font-bold text-gold-400">Makeover Reels &amp; Videos</h2>
-            <p class="text-xs text-stone-400">Apni video ka link ya `./video-name.mp4` paste karein</p>
+            <h2 class="font-display text-base font-bold text-gold-400">Makeover Reels &amp; Videos (Add or Remove)</h2>
+            <p class="text-xs text-stone-400 mt-0.5">Phone gallery se video chunein — file ka naam automatic set ho jayega (live dikhane ke liye us video file ko bhi GitHub par upload karein)</p>
           </div>
-          <button onclick="DATA.videos.unshift({title:'New Salon Reel',url:'https://assets.mixkit.co/videos/preview/mixkit-woman-getting-her-makeup-done-39875-large.mp4'}); renderAllAdmin();" class="classic-btn font-bold px-4 py-2 rounded-xl text-xs">➕ Add Video Card</button>
+          <div class="flex flex-wrap gap-2">
+            <label class="classic-btn font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow">
+              ➕ Add Video from Phone Gallery
+              <input type="file" accept="video/*" class="hidden" onchange="pickLocalVideo(this)" />
+            </label>
+          </div>
         </div>
         <div id="admin-videos-list" class="grid sm:grid-cols-3 gap-4"></div>
       </div>
@@ -318,16 +324,19 @@
       </div>
 
       <div class="royal-panel rounded-3xl p-6 space-y-3 text-xs">
-        <h2 class="font-display text-base font-bold text-gold-400">D. Change Owner Secret PIN</h2>
+        <h2 class="font-display text-base font-bold text-gold-400">D. Change Owner Secret PIN &amp; Reset Saved Draft</h2>
         <div class="flex flex-wrap gap-3">
           <input id="cfg-new-pin" type="password" inputmode="numeric" placeholder="Enter New Secret PIN" class="bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 w-60" />
           <button onclick="saveNewPin()" class="classic-btn font-bold px-5 py-2.5 rounded-xl uppercase tracking-wider">Update PIN</button>
+          <button onclick="resetSavedDraft()" class="bg-red-950/70 border border-red-500/30 text-red-300 font-bold px-4 py-2.5 rounded-xl uppercase tracking-wider">Reset Saved Draft</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    const DRAFT_STORAGE_KEY = 'tbb_admin_saved_draft_v1';
+
     let DATA = {
       salonName: "THE BARBER'S BRO",
       tagline: "Classic Unisex Salon & Bridal Atelier",
@@ -416,7 +425,8 @@
       const dataUrl = await compressImageToDataURL(input.files[0]);
       document.getElementById(inputId).value = dataUrl;
       document.getElementById(prevId).src = dataUrl;
-      alert('Photo Ready! Ab upar "Download site-data.json" dabakar GitHub par upload karein.');
+      saveDraftToBrowser(true);
+      alert('Photo Added & Saved!');
     }
 
     async function pickPairItem(input, listKey, idx, fieldKey) {
@@ -424,7 +434,28 @@
       const dataUrl = await compressImageToDataURL(input.files[0]);
       DATA[listKey][idx][fieldKey] = dataUrl;
       renderAllAdmin();
-      alert('Photo Added! Ab upar "Download site-data.json" dabakar GitHub par upload karein.');
+      saveDraftToBrowser(true);
+      alert('Photo Added & Saved!');
+    }
+
+    // Direct Video Picker from Phone Gallery
+    function pickLocalVideo(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const previewUrl = URL.createObjectURL(file);
+      const cleanFileName = file.name.replace(/\s+/g, '-');
+      const repoPath = './' + cleanFileName;
+      const niceTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+      DATA.videos = DATA.videos || [];
+      DATA.videos.unshift({
+        title: niceTitle || 'New Salon Reel',
+        url: repoPath,
+        previewUrl: previewUrl,
+        originalFileName: file.name
+      });
+      renderAllAdmin();
+      saveDraftToBrowser(true);
+      alert('Video Added! Is video ko live dikhane ke liye "' + file.name + '" file ko GitHub repository mein bhi upload karein (agar naam badla hai toh "' + cleanFileName + '" naam se upload karein).');
     }
 
     function switchTab(tabId) {
@@ -451,6 +482,13 @@
       if (np) {
         localStorage.setItem('tbb_owner_pin_v2', np);
         alert('New PIN Updated!');
+      }
+    }
+
+    function resetSavedDraft() {
+      if (confirm('Saved draft clear karke live website data load karein?')) {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        location.reload();
       }
     }
 
@@ -527,23 +565,40 @@
     }
 
     async function loadData() {
+      let loadedFromDraft = false;
       try {
-        const res = await fetch('./site-data.json?t=' + Date.now());
-        if (res.ok) {
-          const remote = await res.json();
+        const draftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (draftRaw) {
+          const parsed = JSON.parse(draftRaw);
           DATA = {
             ...DATA,
-            ...remote,
-            announcement: { ...DATA.announcement, ...(remote.announcement || {}) }
+            ...parsed,
+            announcement: { ...DATA.announcement, ...(parsed.announcement || {}) }
           };
-          if (!DATA.whatsappNumber || String(DATA.whatsappNumber).includes('98350')) {
-            DATA.whatsappNumber = '919241690036';
-          }
-          if (!DATA.phone || String(DATA.phone).includes('98350')) {
-            DATA.phone = '+91 92416 90036';
-          }
+          loadedFromDraft = true;
         }
       } catch (e) {}
+
+      if (!loadedFromDraft) {
+        try {
+          const res = await fetch('./site-data.json?t=' + Date.now());
+          if (res.ok) {
+            const remote = await res.json();
+            DATA = {
+              ...DATA,
+              ...remote,
+              announcement: { ...DATA.announcement, ...(remote.announcement || {}) }
+            };
+          }
+        } catch (e) {}
+      }
+
+      if (!DATA.whatsappNumber || String(DATA.whatsappNumber).includes('98350')) {
+        DATA.whatsappNumber = '919241690036';
+      }
+      if (!DATA.phone || String(DATA.phone).includes('98350')) {
+        DATA.phone = '+91 92416 90036';
+      }
 
       ['salonName', 'tagline', 'heroTitle', 'cityBadge', 'heroSubtitle', 'offerBanner', 'address', 'phone', 'whatsappNumber', 'hours', 'mapLink', 'aboutText', 'heroBeforeImage', 'heroAfterImage'].forEach(k => {
         const el = document.getElementById('f-' + k);
@@ -561,6 +616,9 @@
 
       document.getElementById('prev-heroBeforeImage').src = DATA.heroBeforeImage;
       document.getElementById('prev-heroAfterImage').src = DATA.heroAfterImage;
+      if (loadedFromDraft) {
+        document.getElementById('save-status-text').textContent = '✅ Loaded your last saved changes — edit more or click Download site-data.json';
+      }
       renderAllAdmin();
     }
 
@@ -670,10 +728,10 @@
 
       document.getElementById('admin-videos-list').innerHTML = (DATA.videos || []).map((v, i) => `
         <div class="bg-obsidian/80 p-3 rounded-2xl border border-gold-500/20 space-y-2 text-xs">
-          <video src="${v.url}" class="w-full h-40 object-cover rounded-lg bg-black" controls muted></video>
-          <input type="text" value="${v.title || ''}" onchange="DATA.videos[${i}].title=this.value" placeholder="Video Title" class="w-full bg-espresso border border-white/10 rounded-lg px-2.5 py-1.5" />
-          <input type="text" value="${v.url || ''}" onchange="DATA.videos[${i}].url=this.value; renderAllAdmin();" placeholder="Paste Direct MP4 Video Link" class="w-full bg-espresso border border-white/10 rounded-lg px-2.5 py-1.5 text-stone-400" />
-          <button onclick="DATA.videos.splice(${i},1); renderAllAdmin();" class="w-full bg-red-900/70 text-white font-bold py-1.5 rounded-lg">🗑️ Remove</button>
+          <video src="${v.previewUrl || v.url}" class="w-full h-44 object-cover rounded-lg bg-black" controls muted></video>
+          <input type="text" value="${v.title || ''}" onchange="DATA.videos[${i}].title=this.value" placeholder="Video Title" class="w-full bg-espresso border border-white/10 rounded-lg px-2.5 py-1.5 font-semibold" />
+          <input type="text" value="${v.url || ''}" onchange="DATA.videos[${i}].url=this.value" placeholder="Video File / Link" class="w-full bg-espresso border border-white/10 rounded-lg px-2.5 py-1.5 text-stone-400" />
+          <button onclick="DATA.videos.splice(${i},1); renderAllAdmin(); saveDraftToBrowser(true);" class="w-full bg-red-900/70 hover:bg-red-800 text-white font-bold py-1.5 rounded-lg">🗑️ Remove Video</button>
         </div>
       `).join('');
 
@@ -736,10 +794,32 @@
         description: document.getElementById('ann-desc').value.trim(),
         buttonText: document.getElementById('ann-btn').value.trim()
       };
-      return DATA;
+      // Strip temporary blob preview URLs before saving/exporting
+      const cleanCopy = JSON.parse(JSON.stringify(DATA));
+      if (Array.isArray(cleanCopy.videos)) {
+        cleanCopy.videos = cleanCopy.videos.map(({ previewUrl, ...rest }) => rest);
+      }
+      return cleanCopy;
+    }
+
+    function saveDraftToBrowser(silent = false) {
+      try {
+        const cleanData = collectData();
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(cleanData));
+        const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('save-status-text').textContent = '✅ Saved in browser at ' + timeStr + ' — click Download site-data.json anytime';
+        if (!silent) {
+          alert('✅ Saare changes save ho gaye! Ab aap jab chahein "⬇️ Download site-data.json" dabakar download kar sakte hain.');
+        }
+      } catch (e) {
+        if (!silent) {
+          alert('Storage full ho gaya hai — thodi kam photos rakhein ya seedha "Download site-data.json" dabayein.');
+        }
+      }
     }
 
     function downloadJson() {
+      saveDraftToBrowser(true);
       const blob = new Blob([JSON.stringify(collectData(), null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
